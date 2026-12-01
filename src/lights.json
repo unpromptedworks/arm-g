@@ -19,15 +19,21 @@
     "name": "Cape Hatteras",
     "place": "Buxton, North Carolina, USA",
     "chars": [
-      "Fl W 7.5s 57m 24M"
+      "Fl W 7.5s 59m 14M"
     ],
-    "note": "A one-second flash and a six-and-a-half-second eclipse: 7.5 s in all. The flash count tells you nothing here, so the period has to: time two flashes, not one.",
+    "note": "A one-second flash and a six-and-a-half-second eclipse: 7.5 s in all. The flash count tells you nothing here, so the period has to: time two flashes, not one. The Coast Guard lists it at 192 feet and 14 miles; this site, from Wikipedia, used to give 24.",
     "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 25 November 2026, entry 625",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      },
       {
         "title": "Cape Hatteras Lighthouse",
         "url": "https://en.wikipedia.org/wiki/Cape_Hatteras_Lighthouse"
       }
-    ]
+    ],
+    "feet": 192
   },
   {
     "id": "portland-head",
@@ -49,10 +55,15 @@
     "name": "Fastnet",
     "place": "Fastnet Rock, off County Cork, Ireland",
     "chars": [
-      "Fl W 5s 49m 28M"
+      "Fl W 5s 54m 18M"
     ],
-    "note": "Another single white flash, at five seconds. Three lights in a row with the same letters show why the number after them matters most.",
+    "note": "Another single white flash, at five seconds. Three lights in a row with the same letters show why the number after them matters most. Irish Lights now gives it 18 miles, though its own history of the light still says the 1969 electric light has a range of 28.",
     "sources": [
+      {
+        "title": "Fastnet Lighthouse",
+        "url": "https://www.irishlights.ie/tourism/our-lighthouses/fastnet.aspx",
+        "by": "Commissioners of Irish Lights"
+      },
       {
         "title": "Fastnet Lighthouse",
         "url": "https://en.wikipedia.org/wiki/Fastnet_Lighthouse"

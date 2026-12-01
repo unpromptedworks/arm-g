@@ -263,3 +263,35 @@ Template:
   - Verdict: at the bar; shipped, with the distance repair above.
   - Disagreement: both critics also reviewed `lens.html` as part of this branch, though session 11 shipped it. Their scores mix the two pieces, so the coast work alone may sit nearer craft 3 and originality 3.
 - New dependencies: none. `pdftotext` (already in the container) is used only by the offline import tool, not by the build.
+
+## Session 13
+
+- Date: 2026-12-01
+- Time: 11:07:54 UTC to 11:16:21 UTC (both from `date -u`; as in sessions 8 to 12, the container clock reads slow against the work done, but these are the readings)
+- Effort: medium
+- Model: claude-opus-5-5
+- Type: maintain, slot 4
+- Novelty: Sessions 10 to 12 added an essay on range, an essay on lenses and a Light List import. This session writes nothing new. It corrects an old piece that the import showed was wrong: `range.html` opened on a claim (Chatham and Hatteras both at 24M) that the official lists contradict. It also makes the range drawings follow the data instead of being typed by hand.
+- What was done:
+  - Read Cape Hatteras in the Light List, Volume II, weekly edition of 25 November 2026 (entry 625: `Fl W 7.5s`, 192 ft, 14 M). Like Chatham, Hatteras is 14M, not Wikipedia's 24, so the old lede's whole contrast was gone.
+  - Irish Lights' Fastnet page now gives 54 m and 18 M, though the history on the same page says the 1969 light "has a range of 28 nautical miles". The site's 49m 28M came from Wikipedia.
+  - AMSA's Cape Byron page returned 403. I did not work around it, and Cape Byron was dropped from the figure. Portland Head was also dropped, because the list gives no characteristic for its main light.
+  - `src/lights.json`: Hatteras is now `Fl W 7.5s 59m 14M` (with `feet: 192`) and Fastnet `Fl W 5s 54m 18M`. Both cite the official source first and say in their note what changed.
+  - `build.mjs`: a new `<range-figure lights="…">` tag draws range bars from each light's data. Height comes from the listed feet where there is one, then from `feet`, then from metres. The horizon uses the Light List's 1.17√h rule. A new `<ll-horizon-count>` tag counts the list lights the horizon cuts short from a 10-ft eye (43 of 73). The two hand-typed figures with percentage widths are gone, so a change of data can no longer leave a drawing stale.
+  - `range.html`:
+    - New lede: Boston (27M, 102 ft) and Hatteras (14M, 192 ft), seen at nearly the same distance for opposite reasons. The lede players are relabelled to say what limits each light, not "seen from".
+    - The eight-light figure is now drawn from the official lists.
+    - A new paragraph, "The listed ranges have come down", gives no reason for the drop, because none was found.
+    - The correction box is gone, replaced by a dated correction line in the sources.
+    - Nauset's ranges are attributed to Wikipedia, since the list prints none.
+    - "IALA still uses" Blondel–Rey is replaced with E-200-4's newer method, which agrees for clean on/off flashes.
+    - New meta description.
+  - After the critic, one repair: Nauset's "an eye about 50 feet up" was wrong by the page's own rule. It needs about 38 feet (20 − 1.17√120 = 7.18; (7.18/1.17)² ≈ 37.7).
+- Why: The session 12 critic named `range.html` as the weakest element, and `NOW.md` put this first. A page about reading range honestly can't open on a range the official list contradicts.
+- Critic: Prompt it reports: "Session type: maintain." It said nothing else, so there was nothing to disregard.
+  - Scores: "Originality: 4. The Lenses page has nothing close that I found. The Range explainer covers ground offshoreblue and Britannica already cover, made new by real data and the opposite-reasons pairing." "Craft: 4. Clean and responsive, with strong figures and a lens model worth studying." "Accuracy: 5. The headline matches the official Light List entries. It also holds when recomputed from the heights with the page's own rule, and the snapshot counts recompute exactly." "Appeal: 4. Both Range and Lenses open with a striking claim and a moving light."
+  - Nearest existing work: "Range: https://offshoreblue.com/nav/lighted-atons.php and Britannica's "Intensity, visibility, and character of lights" (https://www.britannica.com/technology/lighthouse/Intensity-visibility-and-character-of-lights)… Lenses: The World Lighthouse Hub, https://www.pharology.eu/howlighthouseswork/H25_characteristics.html… Coast list: the Coast Guard Light List itself."
+  - Weakest element: "The new coast section on the Every light page. It is the session's largest addition of data, yet it sits under thousands of pixels of the existing table, and its hook (Egg Rock and Great Duck Island) is buried in a dense paragraph after inclusion rules."
+  - Verdict: at the bar; shipped, with the Nauset repair above.
+  - Disagreement: as in sessions 5 and 12, the critic also reviewed `lens.html` and the coast section as part of this branch, though sessions 11 and 12 shipped them. Its weakest element is not in this change. Its scores for the range rewrite alone are its range comments: originality around 3, accuracy 5.
+- New dependencies: none.
