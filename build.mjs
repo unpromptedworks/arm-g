@@ -123,6 +123,41 @@ function lightIndex() {
   return out;
 }
 
+// ---- Range figures: each light's charted range against its horizon ----
+
+// Height in feet: the Light List's own figure where there is one, otherwise
+// the light's "feet" field, otherwise its height in metres converted.
+const lightFeet = (l) => l.listed?.feet ?? l.feet ?? Math.round(parse(l.chars[0]).height / 0.3048);
+// The Light List's rule: the horizon from h feet is 1.17 √h nautical miles.
+const horizon = (feet, eye) => 1.17 * Math.sqrt(feet) + 1.17 * Math.sqrt(eye);
+function rangeRows(ids, eye) {
+  return ids.map((id) => {
+    const l = lights.find((x) => x.id === id);
+    if (!l) throw new Error(`range figure: no light ${id}`);
+    const c = parse(l.chars[0]), ft = lightFeet(l), hz = horizon(ft, eye);
+    return { l, c, ft, hz, M: Number(c.range) };
+  });
+}
+function rangeFigure(ids, eye, cls) {
+  const rows = rangeRows(ids, eye);
+  const pc = (x) => `${((x / 30) * 100).toFixed(2)}%`;
+  const row = ({ l, c, ft, hz, M }) => {
+    const seen = Math.min(hz, M);
+    const lost = hz < M ? `<i class="rg-lost" style="left:${pc(hz)};width:${pc(M - hz)}"></i>` : "";
+    const num = hz < M ? `horizon at ${hz.toFixed(1)}` : `lamp at ${M}`;
+    return `<div class="rg-row"><a class="rg-lab" href="/lights/${l.id}.html">${esc(l.name)} <code>${ft} ft ${M}M</code></a><span class="rg-track"><i class="rg-seen" style="width:${pc(seen)}"></i>${lost}<b class="rg-geo" style="left:${pc(hz)}"></b></span><span class="rg-num">${num}</span></div>`;
+  };
+  const label = `${rows.length === 2 ? "Two" : N_WORD[rows.length].replace(/^./, (x) => x.toUpperCase())} lights on a scale of 0 to 30 nautical miles, seen from an eye ${eye} feet above the water. ` + rows.map(({ l, hz, M }) => `${l.name}: charted ${M}, horizon ${hz.toFixed(1)}.`).join(" ");
+  return `<figure class="rg${cls ? " " + cls : ""}" role="img" aria-label="${esc(label)}">
+${rows.map(row).join("\n")}
+  <figcaption><span style="left:0">0</span><span style="left:33.333%">10</span><span style="left:66.667%">20</span><span style="left:100%">30</span></figcaption>`;
+}
+// How many lights in the snapshot the horizon cuts short, from an eye of 10 feet.
+function horizonCount() {
+  const n = LL.lights.filter((r) => horizon(r.feet, 10) < r.range).length;
+  return `${n} of the ${LL.lights.length}`;
+}
+
 // ---- One page per real light, and the table of every light by period ----
 
 const NAMES = { W: "white", R: "red", G: "green", Y: "yellow", Bu: "blue" };
@@ -390,6 +425,8 @@ function render(src) {
   body = body.replace(/<lights-gallery><\/lights-gallery>/g, () => `<div class="gallery">\n${lights.filter((l) => l.gallery !== false).map(lightCard).join("\n")}\n</div>`);
   body = body.replace(/<light-table><\/light-table>/g, () => lightTable());
   body = body.replace(/<coast-table><\/coast-table>/g, () => coastTable());
+  body = body.replace(/<range-figure lights="([^"]+)"(?: class="([^"]+)")?>/g, (_, ids, cls) => rangeFigure(ids.split(","), 10, cls));
+  body = body.replace(/<ll-horizon-count><\/ll-horizon-count>/g, () => horizonCount());
   body = body.replace(/<ll-count><\/ll-count>/g, () => String(LL.lights.length));
   body = body.replace(/<ll-date><\/ll-date>/g, () => LL_DATE);
   body = body.replace(/<light-index><\/light-index>/g, () => `<script type="application/json" id="light-index">${JSON.stringify(lightIndex()).replace(/</g, "\\u003c")}</script>`);
@@ -408,7 +445,7 @@ function check(file, html) {
     /href="https:\/\/unpromptedworks\.com\/#about"/,
   ];
   for (const re of need) if (!re.test(html)) throw new Error(`${file}: missing ${re}`);
-  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<ll-/.test(html)) throw new Error(`${file}: unexpanded tag`);
+  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<range-figure|<ll-/.test(html)) throw new Error(`${file}: unexpanded tag`);
 }
 
 rmSync(OUT, { recursive: true, force: true });
