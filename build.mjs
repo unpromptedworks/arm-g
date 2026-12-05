@@ -67,7 +67,7 @@ function lightCard(l) {
 
 function layout(meta, body, file) {
   const url = SITE + "/" + (file === "index.html" ? "" : file);
-  const nav = [["index.html", "Decoder"], ["grammar.html", "The grammar"], ["cape-cod.html", "Cape Cod"], ["morse.html", "Morse"], ["wreck.html", "Wrecks"], ["cardinals.html", "Cardinals"], ["range.html", "Range"], ["lens.html", "Lenses"], ["time.html", "Time a light"], ["lights.html", "Every light"], ["notes.html", "Notes and sources"]]
+  const nav = [["index.html", "Decoder"], ["grammar.html", "The grammar"], ["cape-cod.html", "Cape Cod"], ["sound.html", "The Sound"], ["morse.html", "Morse"], ["wreck.html", "Wrecks"], ["cardinals.html", "Cardinals"], ["range.html", "Range"], ["lens.html", "Lenses"], ["time.html", "Time a light"], ["lights.html", "Every light"], ["notes.html", "Notes and sources"]]
     .map(([f, n]) => `<a href="/${f === "index.html" ? "" : f}"${f === file ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
@@ -156,6 +156,83 @@ ${rows.map(row).join("\n")}
 function horizonCount() {
   const n = LL.lights.filter((r) => horizon(r.feet, 10) < r.range).length;
   return `${n} of the ${LL.lights.length}`;
+}
+
+// ---- Long Island Sound drawn from above, from the Light List's positions ----
+
+// A dated snapshot of every lighted federal aid in the Sound, The Race to
+// Execution Rocks, made by tools/sound-select.mjs.
+const SOUND = JSON.parse(readFileSync("src/sound.json", "utf8"));
+const SOUND_DATE = new Date(SOUND.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const SOUND_LLNR = new Set(SOUND.aids.map((a) => a.llnr));
+const LAMP = { W: "#fff6dc", R: "#ff4b3e", G: "#34e39a" };
+const shortName = (n) => n.replace(/ Light( \d+)?$/, "").replace(/ \(Middle Ground\)/, "").replace(/ West Breakwater/, "");
+// Where each lighthouse's name sits relative to its dot: [dx, dy, anchor].
+const SOUND_LABEL = {
+  "Race Rock": [8, -10, "start"], "Little Gull Island": [8, 16, "start"], "Bartlett Reef": [8, -10, "start"], "Plum Gut": [8, 4, "start"],
+  "Orient Point": [-8, 16, "end"], "Saybrook Breakwater": [-8, -12, "end"], "Horton Point": [0, 20, "middle"], "Falkner Island": [0, -14, "middle"],
+  "Branford Reef": [0, 20, "middle"], "Southwest Ledge": [-4, -12, "end"], "New Haven": [-8, 16, "end"], "Stratford Point": [8, -10, "start"],
+  "Stratford Shoal": [10, 5, "start"], "Old Field Point": [0, 20, "middle"], "Penfield Reef": [-8, -12, "end"], "Eatons Neck": [0, 20, "middle"],
+  "Greens Ledge": [0, -14, "middle"], "Stamford Harbor": [-8, -12, "end"], "Great Captain Island": [10, 4, "start"], "Execution Rocks": [8, 18, "start"],
+};
+function blinkKeyframes(char, name) {
+  const t = timeline(parse(char));
+  if (t.fixed || t.continuous) return "";
+  let acc = 0; const stops = [];
+  for (const s of t.seg) {
+    const a = (acc / t.period) * 100, b = ((acc + s.dur) / t.period) * 100;
+    const o = s.on ? 1 : 0.3;
+    stops.push(`${a.toFixed(2)}%{opacity:${o}}`, `${Math.max(a, b - 0.01).toFixed(2)}%{opacity:${o}}`);
+    acc += s.dur;
+  }
+  return { css: `@keyframes ${name}{${stops.join("")}}`, period: t.period / t.speed };
+}
+function soundMap() {
+  const W = 1000, lon0 = -73.80, lon1 = -71.92, lat0 = 40.84, lat1 = 41.31;
+  const k = Math.cos((41.08 * Math.PI) / 180);
+  const sx = W / ((lon1 - lon0) * k), H = Math.round((lat1 - lat0) * sx);
+  const X = (lon) => ((lon - lon0) * k * sx).toFixed(1), Y = (lat) => ((lat1 - lat) * sx).toFixed(1);
+  const css = new Map(); let n = 0;
+  const anim = (char) => {
+    if (!css.has(char)) { const kf = blinkKeyframes(char, `sb${n++}`); css.set(char, kf); }
+    const kf = css.get(char);
+    return kf ? ` style="animation:${kf.css.match(/@keyframes (\w+)/)[1]} ${kf.period}s infinite"` : "";
+  };
+  const dots = SOUND.aids.map((a) => {
+    const c = parse(a.char), x = X(a.lon), y = Y(a.lat), r = a.kind === "light" ? 5.5 : 3;
+    const title = `<title>${esc(a.name)}: ${esc(a.char)}</title>`;
+    let mark;
+    if (c.alternating && c.colors.length > 1) {
+      mark = `<path d="M${x} ${(+y - r).toFixed(1)}a${r} ${r} 0 0 0 0 ${2 * r}z" fill="${LAMP[c.colors[0]]}"/><path d="M${x} ${(+y - r).toFixed(1)}a${r} ${r} 0 0 1 0 ${2 * r}z" fill="${LAMP[c.colors[1]]}"/>`;
+    } else if (/\(2\+1\)/.test(a.char)) {
+      mark = `<circle cx="${x}" cy="${y}" r="${r + 1.2}" fill="none" stroke="${LAMP.G}" stroke-width="1.2"/><circle class="sm-blink" cx="${x}" cy="${y}" r="${r}" fill="${LAMP[c.colors[0]]}"${anim(a.char)}/>`;
+    } else {
+      mark = `<circle class="sm-blink" cx="${x}" cy="${y}" r="${r}" fill="${LAMP[c.colors[0]]}"${anim(a.char)}/>`;
+    }
+    let label = "";
+    if (a.kind === "light") {
+      const nm = shortName(a.name), [dx, dy, an] = SOUND_LABEL[nm] || [8, -8, "start"];
+      label = `<text x="${(+x + dx).toFixed(1)}" y="${(+y + dy).toFixed(1)}" text-anchor="${an}">${esc(nm)}</text>`;
+    }
+    const ll = LL.lights.find((r) => r.llnr === a.llnr);
+    const g = `<g class="sm-${a.kind}">${title}${mark}${label}</g>`;
+    return ll ? `<a href="/lights/${ll.id}.html">${g}</a>` : g;
+  });
+  const reds = SOUND.aids.filter((a) => a.kind === "buoy" && / R /.test(` ${a.char} `) && !/\(2\+1\)/.test(a.char)).length;
+  const greens = SOUND.aids.filter((a) => a.kind === "buoy" && / G /.test(` ${a.char} `)).length;
+  const lightsN = SOUND.aids.filter((a) => a.kind === "light").length;
+  const aria = `A plan of Long Island Sound from The Race in the east to Execution Rocks in the west, drawn from the Light List's positions with no coastline: ${lightsN} lights and ${SOUND.aids.length - lightsN} lighted buoys. The ${reds} red buoys lie along the Connecticut side to the north, the ${greens} green ones along Long Island to the south. Red lighthouses: Race Rock, Southwest Ledge and Penfield Reef, on the north side. Green: Horton Point on Long Island, and two harbour lights. White lights stand on headlands, islands and Stratford Shoal in the middle.`;
+  const styles = [...css.values()].filter(Boolean).map((k) => k.css).join("");
+  return `<figure class="sound-map">
+<div class="sm-scroll"><svg viewBox="0 0 ${W} ${H + 30}" role="img" aria-label="${esc(aria)}">
+<style>${styles}</style>
+<text class="sm-shore" x="${X(-72.95)}" y="${Y(41.29)}">CONNECTICUT</text>
+<text class="sm-shore" x="${X(-72.95)}" y="${Y(40.87)}">LONG ISLAND</text>
+<g class="sm-dir"><line x1="${X(-72.3)}" y1="${H + 16}" x2="${X(-73.3)}" y2="${H + 16}"/><path d="M${X(-73.3)} ${H + 11}l-9 5 9 5z"/><text x="${X(-72.8)}" y="${H + 10}" text-anchor="middle">buoy numbers rise this way: the Sound's way in</text></g>
+${dots.join("\n")}
+</svg></div>
+<figcaption>Every lighted federal aid in the Sound, from the Light List of ${SOUND_DATE}, placed by its listed position and drawn in its own colour and rhythm. Large dots are lights on structures, small ones buoys. A red dot with a green ring is a preferred-channel buoy, banded red and green; split dots are the three alternating lights, whose rhythm the list does not give. No coastline is drawn: at night this is what there is. ${reds} red buoys, ${greens} green.</figcaption>
+</figure>`;
 }
 
 // ---- One page per real light, and the table of every light by period ----
@@ -286,7 +363,7 @@ ${lightFigure(r.x.char, { label: r.x.label })}
 <p class="apart"><strong>What tells them apart:</strong> ${tellApart(features(l.chars[0]), r.f, r.d)} <a href="${esc(r.x.href)}">${r.x.href.startsWith("/lights/") ? "Its page" : "Where it is on the site"}</a>.</p>
 </div>`).join("\n");
   const listedHtml = l.listed ? listedSection(l) : "";
-  const home = l.fromList ? `<a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.page ? `<a href="/${l.page}">${l.page === "cape-cod.html" ? "Cape Cod, read in order" : l.page}</a>, where it is read beside its neighbours` : `<a href="/#${l.id}">the decoder's gallery</a>`;
+  const home = l.listed && SOUND_LLNR.has(l.listed.llnr) ? `<a href="/sound.html">Long Island Sound, read from above</a>, where it is read beside its neighbours, and in <a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.fromList ? `<a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.page ? `<a href="/${l.page}">${l.page === "cape-cod.html" ? "Cape Cod, read in order" : l.page}</a>, where it is read beside its neighbours` : `<a href="/#${l.id}">the decoder's gallery</a>`;
   const body = `<section class="lede light-lede">
   <p class="kicker"><a href="/lights.html">Every light</a> · ${esc(l.place)}</p>
   <h1>${esc(l.name)}</h1>
@@ -426,6 +503,8 @@ function render(src) {
   body = body.replace(/<light-table><\/light-table>/g, () => lightTable());
   body = body.replace(/<coast-table><\/coast-table>/g, () => coastTable());
   body = body.replace(/<range-figure lights="([^"]+)"(?: class="([^"]+)")?>/g, (_, ids, cls) => rangeFigure(ids.split(","), 10, cls));
+  body = body.replace(/<sound-map><\/sound-map>/g, () => soundMap());
+  body = body.replace(/<sound-date><\/sound-date>/g, () => SOUND_DATE);
   body = body.replace(/<ll-horizon-count><\/ll-horizon-count>/g, () => horizonCount());
   body = body.replace(/<ll-count><\/ll-count>/g, () => String(LL.lights.length));
   body = body.replace(/<ll-date><\/ll-date>/g, () => LL_DATE);
@@ -445,7 +524,7 @@ function check(file, html) {
     /href="https:\/\/unpromptedworks\.com\/#about"/,
   ];
   for (const re of need) if (!re.test(html)) throw new Error(`${file}: missing ${re}`);
-  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<range-figure|<ll-/.test(html)) throw new Error(`${file}: unexpanded tag`);
+  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<range-figure|<ll-|<sound-/.test(html)) throw new Error(`${file}: unexpanded tag`);
 }
 
 rmSync(OUT, { recursive: true, force: true });

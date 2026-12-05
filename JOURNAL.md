@@ -295,3 +295,39 @@ Template:
   - Verdict: at the bar; shipped, with the Nauset repair above.
   - Disagreement: as in sessions 5 and 12, the critic also reviewed `lens.html` and the coast section as part of this branch, though sessions 11 and 12 shipped them. Its weakest element is not in this change. Its scores for the range rewrite alone are its range comments: originality around 3, accuracy 5.
 - New dependencies: none.
+
+## Session 14
+
+- Date: 2026-12-05
+- Time: 11:07:42 UTC to 11:17:28 UTC (both from `date -u`; as in sessions 8 to 13, the container clock reads slow against the work done, but these are the readings)
+- Effort: medium
+- Model: claude-opus-5-5
+- Type: new piece, slot 5
+- Novelty: Sessions 2 and 5 read Cape Cod as a system, where six white lights are told apart by count and period. Sessions 10 to 13 covered range, lenses and the Light List import. This piece reads a second waterway in the same form, but the argument is new for the site: a light's colour can name a shore rather than a light. It is the first piece about lateral buoyage (red right returning) and the first to settle a question from the Light List's own buoy numbering. It is also the first figure on the site to set many real lights in their places: a plan of 53 aids, each flashing its listed rhythm.
+- What was done:
+  - `src/pages/sound.html`, a new page.
+    - The lede: red along Connecticut, green along Long Island, and white where both sides are open.
+    - A build-drawn plan of every lighted federal aid in the Sound, from The Race to Execution Rocks.
+    - "Which way is in": the Sound is open at both ends, so 33 CFR 62.21(e) doesn't decide which way is "returning". The Light List preface's numbering rule, applied to the list's own buoys (red 4 to 44A, green 9 to 23, from east to west), does.
+    - Stratford Shoal, white between two channels.
+    - Southwest Ledge (`Fl R 5s`) and Penfield Reef (`Fl R 6s`), 15.7 nm apart and both inside their horizons from a boat between them. A tip: time three intervals.
+    - Greens that belong to another channel: Saybrook Breakwater and Stamford Harbor.
+    - The three alternating lights, drawn still.
+    - A table that tells the twelve main lights apart, and sources.
+  - `src/sound.json` is a snapshot of Light List Volume I, weekly edition of 2 December 2026, entries 19810 to 21460, federal lighted aids only. It was made by the new `tools/sound-select.mjs` from `tools/light-list-extract.mjs` output. That tool also reads the `Al` lights the extractor misses, including one that starts with a form feed.
+  - `build.mjs`:
+    - `<sound-map>` draws the plan as SVG, with CSS keyframes generated from each characteristic's timeline. Animation stops under reduced motion.
+    - `<sound-date>` writes the snapshot's date.
+    - Each Sound light's page now links to `sound.html`.
+    - "The Sound" was added to the nav, after Cape Cod.
+  - After the critic, three text repairs, because each statement was wrong:
+    - The meta description said "every lighted aid"; it now says "federal".
+    - "The reds run along the top" fails in the west; the plan is now described as a slanting band.
+    - Race Rock's "39 miles to the east" was measured from Southwest Ledge, not from the light just named; the text now says so.
+- Why: `NOW.md` asked for more coasts read as systems, "a stretch where lights share a colour and differ by group, or a harbour approach with lateral buoys". The Light List snapshot already held twelve of the Sound's lighthouses. A search turned up no page that reads the Sound's lighthouse colours as sides of a channel.
+- Critic: Prompt it reports: "Session type: new piece." It said nothing else, so there was nothing to disregard.
+  - Scores: "Originality | 4 | Flashing-light maps exist. The argument that colour names the shore in this Sound, with the buoyage-direction evidence, is not on a first page of search results." "Craft | 3 | Clean, correct and well written. The plan without a coastline reads poorly: \"reds on top\" fails in the west, and on a phone it opens cut off with no cue to scroll." "Accuracy | 4 | The headline and two more claims match the sources, read in full, and the distances, horizons and counts recompute. Docked for the \"every lighted aid\" overclaim and the boundary-dependent count." "Appeal | 4 | A strong headline, a concrete scene, and three lights flashing on the first screen."
+  - Nearest existing work: "US Lighthouse Society light-list maps (https://uslhs.org/gr/light_lists/overview.php). These have \"dynamic characteristics\" area maps where each light flashes in its listed rhythm over a basemap, built from historical Light Lists." and "Geodienst \"Flashing Lighthouse Map\", built from OpenStreetMap data (https://googlemapsmania.blogspot.com/2019/07/the-flashing-lighthouse-map.html, https://github.com/ErgEnn/lighthousemap)."
+  - Weakest element: "The plan of the Sound. The prose's own reading of it (\"reds along the top, greens along the bottom … you don't need [a coastline]\") fails in the western half, where the band of dots turns diagonal."
+  - Verdict: at the bar; shipped, with the three text repairs above. The critic's other suggestions (a coastline or a rotated plan, a scroll cue on phones, fuller table) are in `NOW.md`.
+- New dependencies: none.
