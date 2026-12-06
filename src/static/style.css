@@ -290,3 +290,18 @@ p { margin: 0 0 1em; }
 .rule-table.listed td:first-child { font-family: inherit; white-space: normal; width: 38%; color: var(--dim); }
 .prose .disagree { border-left: 2px solid var(--lamp-y); padding-left: 0.8rem; }
 .rule-table.coast td:nth-child(2) small { display: block; color: var(--dim); }
+
+/* Long Island Sound, drawn from above from the Light List's positions */
+.sound-map { margin: 1.5rem 0 2rem; }
+.sm-scroll { overflow-x: auto; background: var(--sea); border: 1px solid var(--rule); border-radius: 4px; }
+.sound-map svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); }
+.sound-map text { fill: var(--ink); font-size: 12px; }
+.sound-map .sm-shore { fill: #4b5a6c; font-size: 13px; letter-spacing: 0.3em; text-anchor: middle; }
+.sound-map .sm-dir line { stroke: #4b5a6c; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.sound-map .sm-dir path { fill: #4b5a6c; }
+.sound-map .sm-dir text { fill: var(--dim); font-size: 11.5px; }
+.sound-map .sm-light circle.sm-blink { filter: drop-shadow(0 0 4px currentColor); }
+.sound-map a text { fill: var(--bright); }
+.sound-map a:hover text, .sound-map a:focus text { text-decoration: underline; }
+.sound-map figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 0.6rem; max-width: 46rem; }
+@media (prefers-reduced-motion: reduce) { .sound-map .sm-blink { animation: none !important; } }

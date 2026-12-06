@@ -1,0 +1,538 @@
+{
+ "source": "US Coast Guard Light List, Volume I, weekly edition 2026-12-02, entries 19810 to 21460 (Long Island Sound, The Race to Execution Rocks); lighted federal aids only",
+ "date": "2026-12-02",
+ "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v1d01WeeklyChanges.pdf",
+ "licence": "Public domain (work of the US government)",
+ "aids": [
+  {
+   "llnr": "19810",
+   "name": "Cerberus Shoal Lighted Gong Buoy 9",
+   "char": "Fl G 4s",
+   "lat": 41.1743,
+   "lon": -71.9511,
+   "kind": "buoy",
+   "feet": null,
+   "range": null
+  },
+  {
+   "llnr": "19815",
+   "name": "Race Rock Light",
+   "char": "Fl R 10s",
+   "lat": 41.2435,
+   "lon": -72.0471,
+   "kind": "light",
+   "feet": 67,
+   "range": 14
+  },
+  {
+   "llnr": "19825",
+   "name": "Valiant Rock Lighted Whistle Buoy 11",
+   "char": "Q G",
+   "lat": 41.2296,
+   "lon": -72.0667,
+   "kind": "buoy",
+   "feet": null,
+   "range": 3
+  },
+  {
+   "llnr": "19830",
+   "name": "Little Gull Island Light",
+   "char": "Fl(2) W 15s",
+   "lat": 41.2064,
+   "lon": -72.1069,
+   "kind": "light",
+   "feet": 91,
+   "range": 14
+  },
+  {
+   "llnr": "21065",
+   "name": "Bartlett Reef Lighted Buoy 4",
+   "char": "Fl R 4s",
+   "lat": 41.2595,
+   "lon": -72.1392,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21070",
+   "name": "Bartlett Reef Light",
+   "char": "Fl W 6s",
+   "lat": 41.2745,
+   "lon": -72.1373,
+   "kind": "light",
+   "feet": 35,
+   "range": 7
+  },
+  {
+   "llnr": "21080",
+   "name": "Plum Island Lighted Whistle Buoy PI",
+   "char": "Mo(A) W",
+   "lat": 41.2214,
+   "lon": -72.1717,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21085",
+   "name": "Plum Gut Lighted Bell Buoy 2PG",
+   "char": "Fl R 4s",
+   "lat": 41.176,
+   "lon": -72.2183,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21090",
+   "name": "Plum Gut Light",
+   "char": "Fl W 2.5s",
+   "lat": 41.1738,
+   "lon": -72.2117,
+   "kind": "light",
+   "feet": 21,
+   "range": 5
+  },
+  {
+   "llnr": "21095",
+   "name": "Orient Point Light",
+   "char": "Fl W 5s",
+   "lat": 41.1635,
+   "lon": -72.2236,
+   "kind": "light",
+   "feet": 64,
+   "range": 14
+  },
+  {
+   "llnr": "21105",
+   "name": "Saybrook Bar Lighted Bell Buoy 8",
+   "char": "Fl R 4s",
+   "lat": 41.2476,
+   "lon": -72.314,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21115",
+   "name": "Saybrook Breakwater Light",
+   "char": "Fl G 6s",
+   "lat": 41.2632,
+   "lon": -72.3427,
+   "kind": "light",
+   "feet": 58,
+   "range": 11
+  },
+  {
+   "llnr": "21135",
+   "name": "Long Sand Shoal Lighted Buoy 8A",
+   "char": "Q R",
+   "lat": 41.2251,
+   "lon": -72.3856,
+   "kind": "buoy",
+   "feet": null,
+   "range": 3
+  },
+  {
+   "llnr": "21145",
+   "name": "Long Sand Shoal West End Lighted Gong Buoy W",
+   "char": "Fl(2+1) R 6s",
+   "lat": 41.2265,
+   "lon": -72.4599,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21150",
+   "name": "Horton Point Light",
+   "char": "Fl G 10s",
+   "lat": 41.085,
+   "lon": -72.4456,
+   "kind": "light",
+   "feet": 103,
+   "range": 14
+  },
+  {
+   "llnr": "21155",
+   "name": "Sixmile Reef Lighted Buoy 8C",
+   "char": "Fl R 4s",
+   "lat": 41.1798,
+   "lon": -72.4906,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21160",
+   "name": "Twenty-Eight Foot Shoal Lighted Whistle Buoy TE",
+   "char": "Fl(2+1) R 6s",
+   "lat": 41.1544,
+   "lon": -72.5068,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21165",
+   "name": "Kimberly Reef Lighted Bell Buoy KR",
+   "char": "Fl(2+1) R 6s",
+   "lat": 41.214,
+   "lon": -72.6237,
+   "kind": "buoy",
+   "feet": null,
+   "range": 3
+  },
+  {
+   "llnr": "21170",
+   "name": "Falkner Island Light",
+   "char": "Fl W 10s",
+   "lat": 41.2121,
+   "lon": -72.6536,
+   "kind": "light",
+   "feet": 94,
+   "range": 13
+  },
+  {
+   "llnr": "21175",
+   "name": "Goose Island Lighted Bell Buoy 10GI",
+   "char": "Fl R 4s",
+   "lat": 41.2022,
+   "lon": -72.6745,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21185",
+   "name": "Branford Reef Light",
+   "char": "Fl W 6s",
+   "lat": 41.2213,
+   "lon": -72.8053,
+   "kind": "light",
+   "feet": 22,
+   "range": 7
+  },
+  {
+   "llnr": "21190",
+   "name": "Townsend Ledge Lighted Buoy 10A",
+   "char": "Fl R 4s",
+   "lat": 41.2085,
+   "lon": -72.8631,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21210",
+   "name": "Southwest Ledge Light",
+   "char": "Fl R 5s",
+   "lat": 41.2344,
+   "lon": -72.9122,
+   "kind": "light",
+   "feet": 57,
+   "range": 14
+  },
+  {
+   "llnr": "21215",
+   "name": "New Haven Light",
+   "char": "Fl W 4s",
+   "lat": 41.2212,
+   "lon": -72.9424,
+   "kind": "light",
+   "feet": 27,
+   "range": 7
+  },
+  {
+   "llnr": "21225",
+   "name": "Charles Island Lighted Buoy 16",
+   "char": "Fl R 4s",
+   "lat": 41.1837,
+   "lon": -73.0516,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21230",
+   "name": "Stratford Point Light",
+   "char": "Fl(2) W 20s",
+   "lat": 41.152,
+   "lon": -73.1032,
+   "kind": "light",
+   "feet": 52,
+   "range": 14
+  },
+  {
+   "llnr": "21245",
+   "name": "Stratford Point Lighted Buoy 18",
+   "char": "Fl R 4s",
+   "lat": 41.1136,
+   "lon": -73.1359,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21260",
+   "name": "Stratford Shoal (Middle Ground) Light",
+   "char": "Fl W 5s",
+   "lat": 41.0598,
+   "lon": -73.1013,
+   "kind": "light",
+   "feet": 60,
+   "range": 13
+  },
+  {
+   "llnr": "21265",
+   "name": "Stratford Shoal Middle Ground Lighted Bell Buoy 2",
+   "char": "Fl R 4s",
+   "lat": 41.0511,
+   "lon": -73.1034,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21275",
+   "name": "Old Field Point Light",
+   "char": "Al RG 20s",
+   "lat": 40.977,
+   "lon": -73.1186,
+   "kind": "light",
+   "feet": 74,
+   "range": 14
+  },
+  {
+   "llnr": "21289",
+   "name": "The Little Cows Lighted Bell Buoy LC",
+   "char": "Fl G 4s",
+   "lat": 41.1222,
+   "lon": -73.2144,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21290",
+   "name": "Penfield Reef Light",
+   "char": "Fl R 6s",
+   "lat": 41.1171,
+   "lon": -73.2221,
+   "kind": "light",
+   "feet": 51,
+   "range": 14
+  },
+  {
+   "llnr": "21295",
+   "name": "Pine Creek Point Lighted Buoy 22",
+   "char": "Fl R 4s",
+   "lat": 41.1083,
+   "lon": -73.2631,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21300",
+   "name": "Cockenoe Island Shoal Lighted Bell Buoy 24",
+   "char": "Fl R 2.5s",
+   "lat": 41.0755,
+   "lon": -73.3295,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21305",
+   "name": "Norwalk Islands Lighted Bell Buoy 26",
+   "char": "Fl R 4s",
+   "lat": 41.0614,
+   "lon": -73.3663,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21310",
+   "name": "Eatons Neck Point Lighted Gong Buoy 11B",
+   "char": "Fl G 4s",
+   "lat": 41.0003,
+   "lon": -73.3949,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21325",
+   "name": "Eatons Neck Light",
+   "char": "F W",
+   "lat": 40.954,
+   "lon": -73.3954,
+   "kind": "light",
+   "feet": 144,
+   "range": 14
+  },
+  {
+   "llnr": "21330",
+   "name": "Cable and Anchor Reef Lighted Bell Buoy 28C",
+   "char": "Fl R 4s",
+   "lat": 41.0093,
+   "lon": -73.419,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21335",
+   "name": "Great Reef Lighted Buoy 28",
+   "char": "Fl R 6s",
+   "lat": 41.04,
+   "lon": -73.4245,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21340",
+   "name": "Greens Ledge Light",
+   "char": "Al WR 20s",
+   "lat": 41.0418,
+   "lon": -73.4438,
+   "kind": "light",
+   "feet": 62,
+   "range": 14
+  },
+  {
+   "llnr": "21355",
+   "name": "Smith Reef Lighted Buoy 30",
+   "char": "Fl R 4s",
+   "lat": 41.0249,
+   "lon": -73.4919,
+   "kind": "buoy",
+   "feet": null,
+   "range": 3
+  },
+  {
+   "llnr": "21360",
+   "name": "Lloyd Point Shoal Lighted Gong Buoy 15",
+   "char": "Fl G 4s",
+   "lat": 40.9613,
+   "lon": -73.4877,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21365",
+   "name": "The Cows Lighted Bell Buoy 32",
+   "char": "Fl R 2.5s",
+   "lat": 41.0036,
+   "lon": -73.5239,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21375",
+   "name": "Stamford Harbor West Breakwater Light 3",
+   "char": "Fl G 2.5s",
+   "lat": 41.015,
+   "lon": -73.5382,
+   "kind": "light",
+   "feet": 37,
+   "range": 4
+  },
+  {
+   "llnr": "21380",
+   "name": "Twenty-Six Foot Spot Lighted Bell Buoy 32A",
+   "char": "Fl R 2.5s",
+   "lat": 40.9686,
+   "lon": -73.5468,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21400",
+   "name": "Great Captain Island Light",
+   "char": "Al WR 12s",
+   "lat": 40.9825,
+   "lon": -73.6231,
+   "kind": "light",
+   "feet": 62,
+   "range": 14
+  },
+  {
+   "llnr": "21410",
+   "name": "Rye Beach Lighted Bell Buoy 38",
+   "char": "Fl R 4s",
+   "lat": 40.9586,
+   "lon": -73.66,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21415",
+   "name": "Parsonage Point Lighted Buoy 40",
+   "char": "Fl R 6s",
+   "lat": 40.9471,
+   "lon": -73.675,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21420",
+   "name": "Matinecock Point Shoal Lighted Gong Buoy 21",
+   "char": "Fl G 4s",
+   "lat": 40.9087,
+   "lon": -73.6364,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21430",
+   "name": "Scotch Caps Lighted Bell Buoy 42",
+   "char": "Fl R 2.5s",
+   "lat": 40.9247,
+   "lon": -73.7025,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21435",
+   "name": "Prospect Point Lighted Gong Buoy 23",
+   "char": "Fl G 4s",
+   "lat": 40.8818,
+   "lon": -73.7164,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  },
+  {
+   "llnr": "21440",
+   "name": "Execution Rocks Light",
+   "char": "Fl W 10s",
+   "lat": 40.8781,
+   "lon": -73.7379,
+   "kind": "light",
+   "feet": 62,
+   "range": 14
+  },
+  {
+   "llnr": "21460",
+   "name": "Execution Rocks Lighted Gong Buoy 44A",
+   "char": "Fl R 4s",
+   "lat": 40.8732,
+   "lon": -73.7377,
+   "kind": "buoy",
+   "feet": null,
+   "range": 4
+  }
+ ]
+}
