@@ -250,5 +250,62 @@
     ],
     "gallery": false,
     "page": "cape-cod.html"
+  },
+  {
+    "id": "gay-head",
+    "name": "Gay Head",
+    "place": "Aquinnah, Martha's Vineyard, Massachusetts, USA",
+    "chars": [
+      "Fl(3+1) WR 30s 53m 14M"
+    ],
+    "feet": 175,
+    "timing": "0.5 4.5 0.5 4.5 0.5 9.5 0.5 9.5",
+    "timingNote": "Six lamp positions 5 s apart, two of them dark, as the plus sign page works out; the 0.5 s flash length is the site's choice.",
+    "note": "Three white flashes and a red one: first shown on 15 May 1874, when a red screen was put over every fourth row of prisms, given up for alternating white and red in 1988 or 1989 (Wikipedia gives 1988, the Vineyard Gazette 1989), and back since June 2025 on an LED beacon whose six lamps include two left dark. The Light List writes it Fl (3+1) WR 30s, 175 feet up, 14 miles, entry 620.",
+    "sources": [
+      {
+        "title": "US Coast Guard Light List, Volume I, weekly edition of 2 December 2026, entry 620",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v1d01WeeklyChanges.pdf",
+        "by": "US government work, public domain"
+      },
+      {
+        "title": "Gay Head Light",
+        "url": "https://en.wikipedia.org/wiki/Gay_Head_Light"
+      },
+      {
+        "title": "New Beacon Installed at Gay Head Lighthouse (20 June 2025)",
+        "url": "https://vineyardgazette.com/news/2025/06/20/new-beacon-installed-gay-head-lighthouse",
+        "by": "Vineyard Gazette, short quotes"
+      }
+    ],
+    "gallery": false,
+    "page": "plus.html",
+    "pageTitle": "the plus sign, read on three lighthouses"
+  },
+  {
+    "id": "new-london-ledge",
+    "name": "New London Ledge",
+    "place": "Mouth of the Thames River, New London, Connecticut, USA",
+    "chars": [
+      "Fl(3+1) WR 30s 18m 14M"
+    ],
+    "feet": 58,
+    "timing": "0.5 4.5 0.5 4.5 0.5 9.5 0.5 9.5",
+    "timingNote": "Flash spacing from Wikipedia (three white flashes 5 s apart, 10 s dark, red, 10 s dark); the 0.5 s flash length is the site's choice.",
+    "note": "A brick house on a pier at the mouth of the Thames, built in 1909, saying the same sentence as Gay Head 56 miles to the east: three white flashes and a red one every 30 seconds. The Light List gives it 58 feet, 14 miles, entry 21825, and a horn of two blasts every 20 seconds.",
+    "sources": [
+      {
+        "title": "US Coast Guard Light List, Volume I, weekly edition of 2 December 2026, entry 21825",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v1d01WeeklyChanges.pdf",
+        "by": "US government work, public domain"
+      },
+      {
+        "title": "New London Ledge Light",
+        "url": "https://en.wikipedia.org/wiki/New_London_Ledge_Light"
+      }
+    ],
+    "gallery": false,
+    "page": "plus.html",
+    "pageTitle": "the plus sign, read on three lighthouses"
   }
 ]

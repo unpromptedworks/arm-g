@@ -42,6 +42,9 @@ export function parse(input) {
     .replace(/\bAl[t]?\.\s?/g, "Al ")
     .replace(/\b(F|Fl|LFl|Oc|Iso|Q|VQ|UQ|IQ|IVQ|IUQ|Mo)\.(?=\s|\(|$)/g, "$1")
     .replace(/\s*\+\s*L\s?Fl/g, "+LFl")
+    // Light-list spacing: "Fl (2+1)R 6s" is read as "Fl(2+1) R 6s".
+    .replace(/\b(Fl|LFl|Oc|Q|VQ|UQ|Mo) \(/g, "$1(")
+    .replace(/\)(?=(?:W|R|G|Y|Bu)+\b)/g, ") ")
     .replace(/,/g, " ");
   const tokens = s.split(" ").filter(Boolean);
   const out = { src, alternating: false, rhythm: null, groups: null, letter: null, plusLong: false, colors: [], period: null, height: null, range: null };
@@ -79,6 +82,11 @@ export function parse(input) {
   if (!out.rhythm) throw new Error("No rhythm found. A characteristic starts with one, such as F, Fl, Oc, Iso, Q or Mo.");
   if (out.rhythm === "Mo" && !out.letter) throw new Error("Morse lights name their letter, as in Mo(A) 8s.");
   if (!out.colors.length) { out.colors = ["W"]; out.whiteImplied = true; }
+  // A composite group with one colour for each part (Fl(3+1) WR 30s) shows
+  // the colours in turn, one per part: the US Light List's way of writing
+  // three white flashes and one red. This is the site's reading; the list's
+  // key does not define it.
+  if ((out.rhythm === "Fl" || out.rhythm === "LFl") && !out.alternating && out.groups && out.groups.length > 1 && out.colors.length === out.groups.length) out.perGroup = true;
   return out;
 }
 
@@ -239,8 +247,11 @@ export function timeline(c) {
   }
   t.basePeriod = t.period;
   let i = 0;
+  // Which part of a composite group each flash belongs to.
+  const part = [];
+  if (c.perGroup) c.groups.forEach((n, gi) => { for (let k = 0; k < n; k++) part.push(gi); });
   for (const s of t.seg) {
-    if (s.on) { s.color = c.alternating ? c.colors[i % c.colors.length] : null; i++; }
+    if (s.on) { s.color = c.alternating ? c.colors[i % c.colors.length] : c.perGroup ? c.colors[part[i % part.length]] : null; i++; }
   }
   // Keep the playback under three flashes a second (WCAG 2.3.1).
   let minGap = Infinity, last = null, acc = 0;
@@ -263,7 +274,7 @@ export function describe(c) {
   const t = { ...timeline(c) };
   t.period = t.step || t.basePeriod;
   const names = c.colors.map((k) => COLORS[k].name);
-  const sector = !c.alternating && c.colors.length > 1;
+  const sector = !c.alternating && !c.perGroup && c.colors.length > 1;
   const col = c.alternating ? "" : sector ? "" : names[0] + " ";
   const every = (p) => `every ${fmt(p)} second${p === 1 ? "" : "s"}`;
   const g = c.groups;
@@ -281,6 +292,8 @@ export function describe(c) {
       const kind = c.rhythm === "LFl" ? "long " : "";
       if (!g || (g.length === 1 && g[0] === 1)) s = `One ${kind}${col}flash ${every(t.period)}.`;
       else if (g.length === 1) s = `${cap(word(g[0]))} ${kind}${col}flashes close together, then darkness; the group repeats ${every(t.period)}.`;
+      else if (c.perGroup && g.every((n) => n === 1)) s = `${cap(word(g.length))} single ${kind}flashes, ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}, the whole sequence repeating ${every(t.period)}.`;
+      else if (c.perGroup) s = `${g.map((n, i) => `${word(n)} ${kind}${names[i]} flash${n === 1 ? "" : "es"}`).join(", then ").replace(/^./, (x) => x.toUpperCase())}, the whole sequence repeating ${every(t.period)}.`;
       else s = `${cap(kind + col)}flashes in groups of ${g.map(word).slice(0, -1).join(", ")} and ${word(g[g.length - 1])}, ${word(total)} in all, the whole sequence repeating ${every(t.period)}.`;
       if (c.rhythm === "LFl") s += " A long flash lasts at least two seconds.";
       break;
@@ -396,7 +409,7 @@ class Player {
     if (this.endLabel) this.endLabel.textContent = this.t.fixed ? "" : `${fmt(this.t.period)} s`;
     if (this.btn) this.btn.hidden = Boolean(this.t.fixed);
     if (this.desc) { this.desc.textContent = describe(this.c); this.desc.classList.remove("err"); }
-    const notes = [...this.t.notes];
+    const notes = this.el.dataset.note && text === this.el.dataset.char ? [this.el.dataset.note] : [...this.t.notes];
     if (this.t.speed < 1) notes.push(`Played at ${Math.round(this.t.speed * 100)}% speed to stay under three flashes a second.`);
     if (this.note) this.note.textContent = notes.join(" ");
     this.renderSectors();
@@ -406,7 +419,7 @@ class Player {
   renderSectors() {
     if (!this.sectorBox) return;
     this.sectorBox.textContent = "";
-    if (this.c.alternating || this.c.colors.length < 2) { this.sectorBox.hidden = true; return; }
+    if (this.c.alternating || this.c.perGroup || this.c.colors.length < 2) { this.sectorBox.hidden = true; return; }
     this.sectorBox.hidden = false;
     const label = document.createElement("span");
     label.textContent = "Stand in the ";

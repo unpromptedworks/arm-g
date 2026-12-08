@@ -331,3 +331,45 @@ Template:
   - Weakest element: "The plan of the Sound. The prose's own reading of it (\"reds along the top, greens along the bottom … you don't need [a coastline]\") fails in the western half, where the band of dots turns diagonal."
   - Verdict: at the bar; shipped, with the three text repairs above. The critic's other suggestions (a coastline or a rotated plan, a scroll cue on phones, fuller table) are in `NOW.md`.
 - New dependencies: none.
+
+## Session 15
+
+- Date: 2026-12-08
+- Time: 11:07:52 UTC to 11:22:10 UTC (both from `date -u`; as in sessions 8 to 14, the container clock reads slow against the work done, but these are the readings)
+- Effort: medium
+- Model: claude-opus-5-5
+- Type: new piece, slot 6
+- Novelty: Session 14 read a waterway (colour names the shore). Sessions 10 to 13 covered range, lenses and the Light List import. This piece reads one symbol, the plus sign, across a whole volume of the list. It is the first piece on the site built from a census of the list (every plus sign in Volume I counted). It is also the first to play a colour that belongs to one part of a group, which the parser could not do. The two lights session 12 left out for that reason (Gay Head and New London Ledge) now play and have pages.
+- What was done:
+  - New page `src/pages/plus.html`, "The plus sign is a pause, and twice it is a change of colour".
+    - The census: Volume I, weekly edition of 2 December 2026, has 63 lines and 62 aids with a plus. 59 are preferred-channel aids, all `Fl (2+1) 6s` (57 buoys and two lights on structures). The other three are lighthouses: Minot's Ledge `(1+4+3)`, and Gay Head and New London Ledge, both `Fl (3+1) WR 30s`.
+    - Each plus is played beside the same light without it: `(2+1)` beside `(3)`, and `(1+4+3)` beside `(8)`.
+    - The colour-per-part reading: this volume writes sectored lights with one colour and the sector in the remarks, and these two are its only flashing lights written with two colours and no `Al`.
+    - "Six lamps, two of them dark": the 2025 LED at Gay Head (Vineyard Gazette, six bulbs, two unlit) worked out as the only arrangement of six evenly spaced lamps that writes `(3+1)`. The answer matches New London Ledge's published spacing.
+    - "Lose the red, and Gay Head says Plymouth": `Fl (3) W 30s` is Plymouth's characteristic, 41 nm away. Here the site's rule fails, and geography names the light.
+  - `src/static/light.js`:
+    - Light-list spacing (`Fl (2+1)R 6s`) now parses. This also fixes the session 1 note on `Fl(3)WRG`.
+    - A flashing composite group with one colour per part is read as colours in order (`perGroup`), with its own description and no sector toggle.
+    - A `data-note` attribute overrides the player's stock "Exact listed timings." note.
+  - `build.mjs`:
+    - The `<light>` tag takes `note="..."`.
+    - Lights in `src/lights.json` may carry `timing`, `timingNote` and `pageTitle`.
+    - Timings carry through to the comparison figures.
+    - The colour row in "Word by word" explains the per-part reading.
+  - `src/lights.json`: Gay Head and New London Ledge, from the 2 December edition (entries 620 and 21825), with Wikipedia and the Gazette.
+  - Links from `grammar.html` (composite groups) and `lights.html` (the exclusion note). No nav item: the nav is already crowded.
+  - After the first critic (craft 2):
+    - The 1874 model figure drew no red and called itself sectored. It is now spelt `Fl(1+1+1+1) WWWR 30s` (the site's own spelling, said so) and plays its red fourth flash.
+    - "Left-hand" became "first".
+    - New London Ledge is drawn with its timing on every page.
+    - The Light List distance warning is quoted in its context.
+    - The lede is split.
+  - After the final critic, one repair: the per-part reading had also caught `Oc(2+1) WR`, whose description dropped the red. It is now limited to flashing rhythms.
+- Why: two of the site's own Light List lights could not be played, and the reason turned out to be a gap in the notation itself: the list's key has no word for a colour belonging to one part of a group. Gay Head's 2025 beacon gave a mechanical explanation for where the plus came from.
+- Critic: Prompt it reports: "[SCHEDULED TASK - AUTOMATED FIRING OF A CONFIGURED PROMPT] This is a copy of the stored prompt behind this work. It isn't a new request, so follow the messages after it. Follow SESSION.md. Model: claude-opus-5-5. Session type: new piece." The harness prepended the scheduled-task wrapper. The critic said it ignored everything but the session type and did not read SESSION.md.
+  - First critic: originality 4, craft 2, accuracy 4, appeal 3. Below the bar; improved once.
+  - Final critic scores: "Originality 4. Nothing on the first page of results combines the Light List count, the playable comparisons and the six-lamp deduction. The basic `Fl(2+1)` meaning is already on Wikipedia." "Craft 3. The layout and figures are clean at both widths, and pairing each plus with its plus-free counterpart is a good choice. Against that: the passages about the site's own parser, coast table and "rule"; one dense notation paragraph; the confusing "first lamp" aside; and a parser side effect in the home decoder." "Accuracy 4. The headline was recounted from the primary source and matches, every quote matches its source read in full, and the distances and the six-lamp arithmetic hold when recomputed. Some history (the six bulbs, the 1988 change) rests on one source each." "Appeal 3. The headline makes clear what this is and why it might interest. The first paragraph is bureaucratic, and on a phone the moving lights are below the first screen."
+  - Nearest existing work: "https://en.wikipedia.org/wiki/Light_characteristic covers the composite-group-flashing definition and the preferred-channel use. For Gay Head specifically: https://vineyardgazette.com/news/2025/06/20/new-beacon-installed-gay-head-lighthouse"
+  - Weakest element: "The page keeps talking about the site itself: its grammar page, its parser, its coast table, "this site's rule", "time first, count second". The fix that would help most is to cut those sentences or turn them into plain statements about the notation."
+  - Verdict: at the bar; shipped, with the `Oc(2+1)` repair above. Other suggestions are in `NOW.md`.
+- New dependencies: none.

@@ -29,13 +29,13 @@ for (const r of LL.lights) {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function lightFigure(char, { id = "", label = "", timing = "" } = {}) {
+export function lightFigure(char, { id = "", label = "", timing = "", note = "" } = {}) {
   const c = parse(char);
   if (timing) c.timing = parseTiming(timing, c);
   const t = timeline(c);
   const reading = describe(c);
   const end = Math.round(t.period * 100) / 100;
-  return `<figure class="light"${id ? ` id="${id}"` : ""} data-char="${esc(char)}"${timing ? ` data-timing="${esc(timing)}"` : ""}>
+  return `<figure class="light"${id ? ` id="${id}"` : ""} data-char="${esc(char)}"${timing ? ` data-timing="${esc(timing)}"` : ""}${note ? ` data-note="${esc(note)}"` : ""}>
   <div class="lamp-wrap"><div class="lamp on still" style="--c:var(--lamp-${c.colors[0].toLowerCase()})" aria-hidden="true"></div></div>
   <figcaption class="light-body">
     ${label ? `<span class="light-label">${esc(label)}</span>` : ""}<code class="char">${esc(char)}</code>
@@ -43,7 +43,7 @@ export function lightFigure(char, { id = "", label = "", timing = "" } = {}) {
     <span class="axis"><span>${t.fixed ? "" : "0 s"}</span><span class="rib-end">${t.fixed ? "" : end + " s"}</span></span>
     <span class="reading">${esc(reading)}</span>
     <span class="sectors" hidden></span>
-    <span class="note"></span>
+    <span class="note">${note ? esc(note) : ""}</span>
     <button class="play" type="button" aria-pressed="false"${t.fixed ? " hidden" : ""}>Play</button>
   </figcaption>
 </figure>`;
@@ -113,7 +113,7 @@ const INDEX_LABELS = {
   "grammar.html": { "North": "North cardinal mark", "East": "East cardinal mark", "South": "South cardinal mark", "West": "West cardinal mark", "North, quick": "North cardinal mark, quick", "East, quick": "East cardinal mark, quick", "South, quick": "South cardinal mark, quick", "West, quick": "West cardinal mark, quick" },
 };
 function lightIndex() {
-  const out = lights.map((l) => ({ char: l.chars[0], label: l.page === "cape-cod.html" ? `${l.name}, Cape Cod` : l.name, href: `/lights/${l.id}.html`, id: l.id }));
+  const out = lights.map((l) => ({ char: l.chars[0], label: l.page === "cape-cod.html" ? `${l.name}, Cape Cod` : l.name, href: `/lights/${l.id}.html`, id: l.id, timing: l.timing, note: l.timingNote }));
   for (const [file, labels] of Object.entries(INDEX_LABELS)) {
     const src = readFileSync(join("src/pages", file), "utf8");
     for (const [, char, label] of src.matchAll(/<light char="([^"]+)"(?: id="[^"]+")? label="([^"]+)"/g)) {
@@ -272,7 +272,7 @@ function gloss(char) {
       rows.push([tok, t]);
     } else if (/^((?:W|R|G|Y|Bu)+)$/.test(tok)) {
       const names = c.colors.map((k) => NAMES[k]);
-      rows.push([tok, names.length === 1 ? `Colour: ${names[0]}.` : c.alternating ? `Colours: ${and(names)}, in turn.` : `Colours: ${and(names)}, by sector; which one you see depends on your bearing.`]);
+      rows.push([tok, names.length === 1 ? `Colour: ${names[0]}.` : c.alternating ? `Colours: ${and(names)}, in turn.` : c.perGroup ? `Colours: one for each part of the group, in order: ${and(c.groups.map((n, i) => `${n2w(n)} ${names[i]}`))}. The list's key doesn't define this. It is this site's reading, and the lights' histories bear it out.` : `Colours: ${and(names)}, by sector; which one you see depends on your bearing.`]);
     } else if (/s(ec)?$/.test(tok)) {
       const step = timeline(c).step;
       rows.push([tok, c.alternating && step && step < c.period
@@ -349,7 +349,7 @@ function nearest(l, index) {
 }
 
 function lightPage(l, index) {
-  const figs = l.chars.map((ch, i) => lightFigure(ch, { label: l.chars.length > 1 ? (i === 0 ? "Main light" : "Second light") : "" })).join("\n");
+  const figs = l.chars.map((ch, i) => lightFigure(ch, { label: l.chars.length > 1 ? (i === 0 ? "Main light" : "Second light") : "", ...(i === 0 && l.timing ? { timing: l.timing, note: l.timingNote || "" } : {}) })).join("\n");
   const words = l.chars.map((ch, i) => `${l.chars.length > 1 ? `<h3>${i === 0 ? "Main light" : "Second light"}: <code>${esc(ch)}</code></h3>` : ""}
 <table class="rule-table words"><tbody>
 ${gloss(ch).map(([t, g]) => `<tr><td>${esc(t)}</td><td>${esc(g)}</td></tr>`).join("\n")}
@@ -359,11 +359,11 @@ ${gloss(ch).map(([t, g]) => `<tr><td>${esc(t)}</td><td>${esc(g)}</td></tr>`).joi
   const far = list.length && list[0].d.length >= 2;
   const head = far ? "Nothing on this site is close to it" : zero ? `${zero === 1 ? "One light" : `${n2w(zero)[0].toUpperCase() + n2w(zero).slice(1)} lights`} on this site you cannot tell from it` : `The lights on this site nearest to it`;
   const near = list.map((r) => `<div class="near-item">
-${lightFigure(r.x.char, { label: r.x.label })}
+${lightFigure(r.x.char, { label: r.x.label, timing: r.x.timing, note: r.x.note })}
 <p class="apart"><strong>What tells them apart:</strong> ${tellApart(features(l.chars[0]), r.f, r.d)} <a href="${esc(r.x.href)}">${r.x.href.startsWith("/lights/") ? "Its page" : "Where it is on the site"}</a>.</p>
 </div>`).join("\n");
   const listedHtml = l.listed ? listedSection(l) : "";
-  const home = l.listed && SOUND_LLNR.has(l.listed.llnr) ? `<a href="/sound.html">Long Island Sound, read from above</a>, where it is read beside its neighbours, and in <a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.fromList ? `<a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.page ? `<a href="/${l.page}">${l.page === "cape-cod.html" ? "Cape Cod, read in order" : l.page}</a>, where it is read beside its neighbours` : `<a href="/#${l.id}">the decoder's gallery</a>`;
+  const home = l.listed && SOUND_LLNR.has(l.listed.llnr) ? `<a href="/sound.html">Long Island Sound, read from above</a>, where it is read beside its neighbours, and in <a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.fromList ? `<a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.page ? `<a href="/${l.page}">${l.pageTitle || (l.page === "cape-cod.html" ? "Cape Cod, read in order" : l.page)}</a>, where it is read beside its neighbours` : `<a href="/#${l.id}">the decoder's gallery</a>`;
   const body = `<section class="lede light-lede">
   <p class="kicker"><a href="/lights.html">Every light</a> · ${esc(l.place)}</p>
   <h1>${esc(l.name)}</h1>
@@ -498,7 +498,7 @@ function render(src) {
   if (!m) throw new Error("page is missing its front matter");
   const meta = JSON.parse(m[1]);
   let body = src.slice(m[0].length);
-  body = body.replace(/<light char="([^"]+)"(?: id="([^"]+)")?(?: label="([^"]+)")?(?: timing="([^"]+)")?><\/light>/g, (_, ch, id, label, timing) => lightFigure(ch, { id, label, timing }));
+  body = body.replace(/<light char="([^"]+)"(?: id="([^"]+)")?(?: label="([^"]+)")?(?: timing="([^"]+)")?(?: note="([^"]+)")?><\/light>/g, (_, ch, id, label, timing, note) => lightFigure(ch, { id, label, timing, note }));
   body = body.replace(/<lights-gallery><\/lights-gallery>/g, () => `<div class="gallery">\n${lights.filter((l) => l.gallery !== false).map(lightCard).join("\n")}\n</div>`);
   body = body.replace(/<light-table><\/light-table>/g, () => lightTable());
   body = body.replace(/<coast-table><\/coast-table>/g, () => coastTable());
