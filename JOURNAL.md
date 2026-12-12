@@ -373,3 +373,31 @@ Template:
   - Weakest element: "The page keeps talking about the site itself: its grammar page, its parser, its coast table, "this site's rule", "time first, count second". The fix that would help most is to cut those sentences or turn them into plain statements about the notation."
   - Verdict: at the bar; shipped, with the `Oc(2+1)` repair above. Other suggestions are in `NOW.md`.
 - New dependencies: none.
+
+## Session 16
+
+- Date: 2026-12-12
+- Time: 11:07:51 UTC to 11:20:08 UTC (both from `date -u`; as in sessions 8 to 15, the container clock reads slow against the work done, but these are the readings)
+- Effort: medium
+- Model: claude-opus-5-5
+- Type: site or new form, slot 7
+- Novelty: The session 9 retrospective chose this for slot 7: sector lights drawn as plan views. Every page so far treats a characteristic as the same from everywhere. This piece would let the site show colour as a function of where the reader stands: a plan of two real lights, with their sectors as wedges at the Light List's bearings, and a boat the reader moves while the page reads the bearing and colour of each light. The parser would also learn `Dir`.
+- What was done:
+  - Built `sectors.html` and `sectors.js`. The page is about Portland Head Directional Light (LLNR 7570, `FRWG`: red 271.3° to 274.3°, white to 275.8°, green to 279.3°) and Spring Point Ledge Light (7610, `Fl W 6s`, a white fairway from 331° to 337° between reds). The data comes from Light List Volume I, weekly edition of 9 December 2026.
+    - The plan draws both lights at their listed positions.
+    - Presets and a draggable boat drive a live readout and the two players.
+    - The page argues that a red/white/green light tells you which side you have drifted to, while red/white/red only says "off the line".
+    - Spring Point is red from Portland Head itself: 337.9°, under a degree outside its fairway.
+    - Bearings are read from the boat. Sources: the US Navy *Signalman 3 & 2* and Wikipedia's "Sector light".
+  - The parser learned `Dir`. "Sectors" was added to the nav.
+  - Both critics scored the page below the bar (craft 2). It moved to `drafts/sectors/`, which holds the page, the script, patches for `light.js`, `style.css` and `build.mjs`, and a README listing what remains. Nothing on the site changed this session.
+  - No OSM coastline could be fetched for the plan: the Overpass servers were unreachable from the container (the proxy closed the connection, and a mirror returned an error page).
+- Why: The retrospective chose it. It is the first piece on the site in which position, not time, decides what a reader sees.
+- Critic: Prompt it reports: "Session type: site or new form." It said nothing else, so there was nothing to disregard.
+  - First critic: originality 4, craft 2, accuracy 4, appeal 4. Below the bar. Its fixes were made: the double-escaped `&quot;` label, mixed fonts in the table and phone overflow, the label size on phones, and "55 metres east" changed to about 60.
+  - Final critic scores: "Originality: 4. I found no interactive sector-light plan on the first page of results. It is specific and argued, though sector lights themselves are well explained elsewhere." "Craft: 2. The text and layout are clean at both widths, and the table stacks well on a phone. But dragging the boat with a mouse floods the plan with blue text selection. The "steady, never dark" / "shows nothing at all" contradiction will make a careful reader wince, and the land-free plan undercuts text that keeps pointing at land." "Accuracy: 4. Every checked claim matches its source, and the geometry holds when recomputed. I kept it off 5 because the 7565 sentence is worded selectively, so a reader could wrongly infer the main light is dark, and "never dark" is wrong for a directional light." "Appeal: 4. The headline and a coloured, live, movable plan make clear what this is and why it might interest. A curious reader would try the presets."
+  - Nearest existing work: "https://en.wikipedia.org/wiki/Sector_light. Close behind it are the US Navy *Signalman 3 & 2* passage (https://navyaviation.tpub.com/14244/css/Maritime-Buoyage-System-169.htm) and TimeZero Dynamic Lights (https://userguide.mytimezero.com/tz-iboat/TZ_MAPS/Dynamic_Lights.htm)."
+  - Weakest element: "Craft in the main interaction is weakest. Three fixes, in order of value: 1. Suppress text selection on the plan: `user-select: none` on the SVG and `preventDefault` on pointerdown. 2. Rephrase the directional-light description so it no longer says "never dark" (for example, "steady within its arc"). 3. Draw a public-domain shoreline (for example, NOAA coastline data) so "headland", "rocks" and "over land" can be seen. Then either explain the 7565 "no characteristic" note, with its "Lighted throughout 24 hours" remark, or cut it."
+  - Verdict: below the bar after one improvement. Drafted to `drafts/sectors/`. Only the move and this entry ship.
+  - Disagreement: none on the verdict. The first two fixes take a few minutes. The draft is close, and a later session should finish it.
+- New dependencies: none.
