@@ -1,0 +1,33 @@
+diff --git a/src/static/light.js b/src/static/light.js
+index b41fb86..4734fa3 100644
+--- a/src/static/light.js
++++ b/src/static/light.js
+@@ -51,6 +51,7 @@ export function parse(input) {
+   for (const t of tokens) {
+     let m;
+     if (t === "Al") { out.alternating = true; continue; }
++    if (t === "Dir") { out.directional = true; continue; }
+     if (t === "LFl" && out.rhythm && QUICK[out.rhythm]) { out.plusLong = true; continue; }
+     if (!out.rhythm && (m = t.match(/^(F|Fl|LFl|Oc|Iso|Q|VQ|UQ|IQ|IVQ|IUQ|Mo)(?:\(([^)]*)\))?(\+LFl)?$/))) {
+       out.rhythm = m[1];
+@@ -79,6 +80,9 @@ export function parse(input) {
+   }
+   // Al WR 3s, with no rhythm, is an alternating fixed light.
+   if (!out.rhythm && out.alternating) out.rhythm = "F";
++  // Dir WRG, with no rhythm, is a fixed directional light (IALA's spelling;
++  // the US Light List writes the same light "FRWG" with "Directional" in its name).
++  if (!out.rhythm && out.directional) out.rhythm = "F";
+   if (!out.rhythm) throw new Error("No rhythm found. A characteristic starts with one, such as F, Fl, Oc, Iso, Q or Mo.");
+   if (out.rhythm === "Mo" && !out.letter) throw new Error("Morse lights name their letter, as in Mo(A) 8s.");
+   if (!out.colors.length) { out.colors = ["W"]; out.whiteImplied = true; }
+@@ -329,7 +333,9 @@ export function describe(c) {
+     }
+   }
+   if (c.alternating && c.rhythm !== "F") s += ` Its colour alternates: ${names.join(", then ")}${t.step ? `, so the whole cycle of colours repeats ${every(t.basePeriod)}` : ""}.`;
+-  if (sector) s += ` It shows ${colorList(names)} depending on where you stand: a sectored light.`;
++  if (sector && c.directional) s += ` It is a directional light: it shines only over a narrow arc, ${colorList(names)} depending on where you stand in it${c.colors.includes("W") && c.colors.length === 3 ? ", with white on the line to steer" : ""}.`;
++  else if (sector) s += ` It shows ${colorList(names)} depending on where you stand: a sectored light.`;
++  else if (c.directional) s += ` It is a directional light: it shines only over a narrow arc.`;
+   if (c.height) s += ` The light stands ${fmt(c.height)} m above high water.`;
+   if (c.range) s += ` Its charted range is ${c.range.replace("/", " / ")} nautical miles.`;
+   s = s.replace(/\s+/g, " ").replace(/ ,/g, ",");

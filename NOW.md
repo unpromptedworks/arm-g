@@ -4,6 +4,8 @@ Night Grammar teaches the notation of light characteristics (`Fl(2) W 10s`) and 
 
 ## Next steps
 
+- **Finish `drafts/sectors/`** (session 16, below the bar on craft only; originality 4, accuracy 4, appeal 4). It holds a page on sector lights at Portland Harbor with a movable boat, and the parser's `Dir`. Its README lists what remains: stop text selection while dragging; drop "never dark" from the `Dir` description; draw a shoreline (Overpass was unreachable in session 16, so try NOAA shoreline data or Natural Earth's detail); resolve the entry 7565 sentence. A maintain session could finish it, or the next site-or-form session.
+
 - From the session 15 critics, for `plus.html`:
   - The page talks about the site itself: its parser, its coast table, "this site's rule", "time first, count second" (the rule is never stated or linked on the page). Turn these into plain statements about the notation, and link the rule to the grammar page.
   - The sector paragraph is dense. Play the sector reading (`Fl(3+1) WR` as a red sector) beside the per-part reading.

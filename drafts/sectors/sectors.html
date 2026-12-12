@@ -1,0 +1,78 @@
+<!--{"title":"Sectors: a light that changes colour with where you stand","description":"Two lights at the mouth of Portland Harbor, Maine, drawn from above with their sectors at the Coast Guard Light List's bearings. Move a boat and see each light change colour: a white line 1.5 degrees wide between red and green, and a white fairway between two reds.","script":"sectors.js"}-->
+<section class="lede">
+  <h1>A sectored light tells you where you are, not which light it is.</h1>
+  <p>Every other word in a characteristic is the same wherever you watch from. The colour of a sectored light is not: it is an answer to where you stand. At the mouth of Portland Harbor, Maine, two lights almost two miles apart divide the water into colours. Move the boat and watch them change.</p>
+</section>
+
+<figure class="sector-plan" id="sector-plan">
+  <div class="sp-presets" role="group" aria-label="Put the boat">
+    <button type="button" class="chip" data-boat="1.195,-0.106">On the white line, 1.2 miles out</button>
+    <button type="button" class="chip" data-boat="1.298,-0.063">About 100 metres north</button>
+    <button type="button" class="chip" data-boat="1.289,-0.170">About 100 metres south</button>
+    <button type="button" class="chip" data-boat="0.15,0">Abreast of Portland Head</button>
+    <button type="button" class="chip" data-boat="-0.02,0">On the headland itself</button>
+    <button type="button" class="chip" data-boat="-0.606,2.141">Inside, north of Spring Point</button>
+  </div>
+  <div class="sp-read" aria-live="polite"><p>Drag the boat, tap the plan, or focus the boat and use the arrow keys (Shift for bigger steps).</p></div>
+  <figcaption>Seen from above, north up. Each wedge is the water from which a light shows that colour; the numbers are the list's bearings, which are read from the boat toward the light. There is no shoreline on this plan, so some of every wedge lies over land.</figcaption>
+</figure>
+<div class="pair">
+  <light char="Dir F WRG" id="ph-player" label="Portland Head Directional Light, 34 ft up at the tower's base"></light>
+  <light char="Fl WR 6s" id="sp-player" label="Spring Point Ledge Light, 54 ft, 8 miles"></light>
+</div>
+
+<h2>Read the bearing from the boat</h2>
+<div class="prose">
+  <p>The Coast Guard's Light List gives Spring Point Ledge Light as <code>Fl W 6s</code> and puts the sectors in its remarks: "White from 331° to 337° covers fairway entrance white from 074° to 288°; red in intervening sectors." Those are true bearings, and they are taken from the boat. If the light bears between 331° and 337° from where you are, you see white. The water that sees it white lies on the other side of the light, between 151° and 157° from the tower. A US Navy training manual puts the same rule another way: a sector is "defined in Light Lists in terms of bearings from the ship", the reciprocals of the bearings from the light.</p>
+  <p>Get this backwards and every sector on the plan turns half a circle. A boat that reads "331° to 337°" as directions out from the tower would put the fairway on the wrong side of the harbour, over land.</p>
+</div>
+
+<h2>Two ways to say "stay on the line"</h2>
+<div class="prose">
+  <p>Portland Head's directional light shines over eight degrees and nowhere else: red from 271.3° to 274.3°, white from 274.3° to 275.8°, green from 275.8° to 279.3°. Its white is a degree and a half wide. A mile out, that is a band about 48 metres across; two miles out, about 97. Drift off it and the colour tells you which way you have gone. Heading in toward the light, west, red is on your right, the north side, and green on your left: the same order as the buoys of a channel, red right returning.</p>
+  <p>Spring Point's fairway is white between two reds. It is wider, six degrees, about 365 metres across at Portland Head's distance from it. But red on both sides cannot tell you which side you have strayed to. Red means only "off the line". To know which way to turn, you need the bearing itself, or the buoys.</p>
+</div>
+<div class="pair">
+  <light char="Dir F WRG" label="Three colours: the colour says which side"></light>
+  <light char="Fl WR 6s" label="Two colours: red says only that you are off the line"></light>
+</div>
+
+<h2>On the headland, Spring Point is red</h2>
+<div class="prose">
+  <p>From the listed positions, Spring Point Ledge Light bears 337.9° from Portland Head's directional light, 1.88 miles away. That is less than a degree outside the white fairway, which ends at 337°. Stand on the headland and Spring Point is red. Move about 60 metres east, off the rocks, and it turns white. The fairway runs close along the shore of Cape Elizabeth, and Portland Head sits just outside its western edge.</p>
+  <p>The two lights do not cover the same water. Portland Head's eight degrees open to the east; Spring Point's fairway opens to the south-southeast. Put the boat on Portland Head's white line, 1.2 miles out, and Spring Point shows red: that is not its line. Each light speaks to the boat on its own line, and says nothing useful to the rest.</p>
+</div>
+
+<h2>What the characteristic leaves out</h2>
+<div class="prose">
+  <p>Read on its own, <code>Fl WR 6s</code> tells you the light has a white sector and a red one. It does not tell you where either is. The bearings live in the remarks of the list and on the chart, drawn as arcs round the light. A characteristic is the same everywhere; a sector is a fact about a place.</p>
+  <p>The two lights are written differently too. The US list writes Portland Head's light <code>FRWG</code>, a fixed light, and puts "Directional" in its name. The international notation writes the word into the characteristic: <code>Dir WRG</code>. Both say the same thing: steady, never dark, and only seen over a narrow arc. Out of that arc it shows nothing at all, which no other word in a characteristic can say.</p>
+  <p>In the same edition, the line above it, entry 7565, Portland Head Light, gives the tower a position, a horn and a note on its emergency light, but no characteristic.</p>
+</div>
+
+<h2>The sectors, as listed</h2>
+<div class="table-wrap">
+<table class="rule-table stack sp-table">
+  <thead><tr><th>Light</th><th>Seen from the boat at</th><th>Colour</th><th>Water it covers, from the light</th></tr></thead>
+  <tbody>
+    <tr><td>Portland Head</td><td data-label="Seen from the boat: ">271.3° to 274.3°</td><td data-label="Colour: ">red</td><td data-label="Water from the light: ">091.3° to 094.3°</td></tr>
+    <tr><td>Portland Head</td><td data-label="Seen from the boat: ">274.3° to 275.8°</td><td data-label="Colour: ">white</td><td data-label="Water from the light: ">094.3° to 095.8°</td></tr>
+    <tr><td>Portland Head</td><td data-label="Seen from the boat: ">275.8° to 279.3°</td><td data-label="Colour: ">green</td><td data-label="Water from the light: ">095.8° to 099.3°</td></tr>
+    <tr><td>Spring Point</td><td data-label="Seen from the boat: ">331° to 337°</td><td data-label="Colour: ">white (fairway)</td><td data-label="Water from the light: ">151° to 157°</td></tr>
+    <tr><td>Spring Point</td><td data-label="Seen from the boat: ">337° to 074°</td><td data-label="Colour: ">red</td><td data-label="Water from the light: ">157° to 254°</td></tr>
+    <tr><td>Spring Point</td><td data-label="Seen from the boat: ">074° to 288°</td><td data-label="Colour: ">white</td><td data-label="Water from the light: ">254° to 108°</td></tr>
+    <tr><td>Spring Point</td><td data-label="Seen from the boat: ">288° to 331°</td><td data-label="Colour: ">red</td><td data-label="Water from the light: ">108° to 151°</td></tr>
+  </tbody>
+</table>
+<p class="aside">Portland Head Directional Light: <code>FRWG</code>, 34 ft, dark outside these eight degrees. Spring Point Ledge Light: <code>Fl W 6s</code>, 54 ft, 8 miles; its sectors close the circle.</p>
+</div>
+
+<h2>Sources</h2>
+<div class="prose">
+  <ul class="aside src-list">
+    <li>Every position, characteristic, height, range and sector bearing on this page: US Coast Guard, <a href="https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v1d01WeeklyChanges.pdf">Light List, Volume I</a>, weekly edition of 9 December 2026, entries 7565, 7570 and 7610 (Ram Island Ledge, on the plan for reference, is 7575), public domain. The list prints Spring Point's characteristic as <code>Fl W 6s</code>; the players write <code>Fl WR 6s</code>, the usual chart form, so that both colours can be played. That the list puts sector bearings in the remarks column: the Coast Guard's <a href="https://www.navcen.uscg.gov/sites/default/files/pdf/msi/Light_List_Preface.pdf">Light List preface</a>, public domain.</li>
+    <li>Sector bearings given "in terms of bearings from the ship", as reciprocals of the bearings from the light: US Navy, <a href="https://navyaviation.tpub.com/14244/css/Maritime-Buoyage-System-169.htm"><i>Signalman 3 &amp; 2</i>, "Maritime Buoyage System"</a>, a US government work. Wikipedia's <a href="https://en.wikipedia.org/wiki/Sector_light">Sector light</a> says the same: bearings are "given in degrees true, as observed from sea" (CC BY-SA 4.0).</li>
+    <li><code>Dir</code>, "a light that only shines in one direction": Wikipedia, <a href="https://en.wikipedia.org/wiki/Light_characteristic">Light characteristic</a>, abbreviations (CC BY-SA 4.0).</li>
+    <li>Bearings, distances and widths are computed from the listed positions on a flat plan, which is accurate to well under a tenth of a degree over two miles. The plan's wedges are drawn from the listed bearings only; real sector edges are not sharp, and a light may be hidden by land inside its own sector. Not for navigation.</li>
+  </ul>
+</div>

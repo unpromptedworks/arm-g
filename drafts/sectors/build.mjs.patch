@@ -1,0 +1,13 @@
+diff --git a/build.mjs b/build.mjs
+index 73f1da8..a6ac9fa 100644
+--- a/build.mjs
++++ b/build.mjs
+@@ -67,7 +67,7 @@ function lightCard(l) {
+ 
+ function layout(meta, body, file) {
+   const url = SITE + "/" + (file === "index.html" ? "" : file);
+-  const nav = [["index.html", "Decoder"], ["grammar.html", "The grammar"], ["cape-cod.html", "Cape Cod"], ["sound.html", "The Sound"], ["morse.html", "Morse"], ["wreck.html", "Wrecks"], ["cardinals.html", "Cardinals"], ["range.html", "Range"], ["lens.html", "Lenses"], ["time.html", "Time a light"], ["lights.html", "Every light"], ["notes.html", "Notes and sources"]]
++  const nav = [["index.html", "Decoder"], ["grammar.html", "The grammar"], ["cape-cod.html", "Cape Cod"], ["sound.html", "The Sound"], ["morse.html", "Morse"], ["wreck.html", "Wrecks"], ["cardinals.html", "Cardinals"], ["range.html", "Range"], ["lens.html", "Lenses"], ["sectors.html", "Sectors"], ["time.html", "Time a light"], ["lights.html", "Every light"], ["notes.html", "Notes and sources"]]
+     .map(([f, n]) => `<a href="/${f === "index.html" ? "" : f}"${f === file ? ' aria-current="page"' : ""}>${n}</a>`).join("");
+   return `<!doctype html>
+ <html lang="en">
