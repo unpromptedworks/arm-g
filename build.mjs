@@ -345,7 +345,7 @@ function nearest(l, index) {
   // Hardest to tell apart first: a colour-only difference, then a close
   // period, then a different count of the same rhythm.
   const hard = (r) => r.d.reduce((s, k) => s + (k === "colour" ? 0.1 : k === "period" ? (me.period && r.f.period ? Math.abs(Math.log(me.period / r.f.period)) : 1) : me.c.rhythm === r.f.c.rhythm ? 0.5 : 1), 0);
-  return { me, list: rows.filter((r) => r.d.length <= cut).sort((a, b) => a.d.length - b.d.length || hard(a) - hard(b)).slice(0, limit) };
+  return { me, zeroAll: rows.filter((r) => !r.d.length).length, list: rows.filter((r) => r.d.length <= cut).sort((a, b) => a.d.length - b.d.length || hard(a) - hard(b)).slice(0, limit) };
 }
 
 function lightPage(l, index) {
@@ -354,13 +354,18 @@ function lightPage(l, index) {
 <table class="rule-table words"><tbody>
 ${gloss(ch).map(([t, g]) => `<tr><td>${esc(t)}</td><td>${esc(g)}</td></tr>`).join("\n")}
 </tbody></table>`).join("\n");
-  const { list } = nearest(l, index);
+  const { list, zeroAll } = nearest(l, index);
   const zero = list.filter((r) => !r.d.length).length;
   const far = list.length && list[0].d.length >= 2;
-  const head = far ? "Nothing on this site is close to it" : zero ? `${zero === 1 ? "One light" : `${n2w(zero)[0].toUpperCase() + n2w(zero).slice(1)} lights`} on this site you cannot tell from it` : `The lights on this site nearest to it`;
+  const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  // Count every identical light on the site, not only the cards shown.
+  const head = far ? "Nothing on this site is close to it" : zero ? `${zeroAll === 1 ? "One light" : `${cap(n2w(zeroAll))} lights`} on this site you cannot tell from it${zeroAll > zero ? `, ${n2w(zero)} of them shown` : ""}` : `The lights on this site nearest to it`;
+  // When every card is identical to this light, say so once, above them.
+  const allSame = zero && zero === list.length && list.every((r) => r.f.shape === features(l.chars[0]).shape);
+  const sameNote = allSame ? `<p class="apart">${zero === 1 ? "It has" : "Each has"} the same period, rhythm and colour. Nothing you can see tells ${zero === 1 ? "it" : "any of them"} apart from ${esc(l.name)}: only where you are does.</p>` : "";
   const near = list.map((r) => `<div class="near-item">
 ${lightFigure(r.x.char, { label: r.x.label, timing: r.x.timing, note: r.x.note })}
-<p class="apart"><strong>What tells them apart:</strong> ${tellApart(features(l.chars[0]), r.f, r.d)} <a href="${esc(r.x.href)}">${r.x.href.startsWith("/lights/") ? "Its page" : "Where it is on the site"}</a>.</p>
+<p class="apart">${allSame ? "" : `<strong>What tells them apart:</strong> ${tellApart(features(l.chars[0]), r.f, r.d)} `}<a href="${esc(r.x.href)}">${r.x.href.startsWith("/lights/") ? (allSame ? `${esc(r.x.label)}, read word by word` : "Its page") : "Where it is on the site"}</a>.</p>
 </div>`).join("\n");
   const listedHtml = l.listed ? listedSection(l) : "";
   const home = l.listed && SOUND_LLNR.has(l.listed.llnr) ? `<a href="/sound.html">Long Island Sound, read from above</a>, where it is read beside its neighbours, and in <a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.fromList ? `<a href="/lights.html#coast">the coast from Maine to New Jersey, in order</a>` : l.page ? `<a href="/${l.page}">${l.pageTitle || (l.page === "cape-cod.html" ? "Cape Cod, read in order" : l.page)}</a>, where it is read beside its neighbours` : `<a href="/#${l.id}">the decoder's gallery</a>`;
@@ -376,7 +381,7 @@ ${lightFigure(r.x.char, { label: r.x.label, timing: r.x.timing, note: r.x.note }
 ${words}
 </div>
 <h2>${head}</h2>
-<div class="prose"><p class="aside">Compared with every light and standard mark on the site, by what a watcher can measure, in the order this site reads them: the period first, then the rhythm and count, then the colour. Height and range are left out, because you cannot see them from the water. A period within about 12% counts as the same, as it does for <a href="/time.html">the timer</a>.</p></div>
+<div class="prose"><p class="aside">Compared with every light and standard mark on the site, by what a watcher can measure, in the order this site reads them: the period first, then the rhythm and count, then the colour. Height and range are left out, because you cannot see them from the water. A period within about 12% counts as the same, as it does for <a href="/time.html">the timer</a>.</p>${sameNote}</div>
 <div class="near-list">
 ${near}
 </div>

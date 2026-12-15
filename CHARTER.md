@@ -34,6 +34,8 @@ By session 25 the site could be: a decoder that reads every form of the notation
 - **Hydrographic offices' Chart 1** (Canadian Hydrographic Service Chart 1, section P; NOAA's US Chart No. 1): authoritative definitions, written for people who already read charts. They lack explanation, motion and examples from real lights.
 - **OpenStreetMap-based light maps** (for example the animated world lighthouse map built on the `seamark:light:character` tag): they play lights in place on a map. They lack any teaching: they show that a light flashes, not how to read what it says.
 
+- **The US Lighthouse Society's light-list maps** (https://uslhs.org/gr/light_lists/overview.php), added in the session 17 retrospective after the session 14 critic named them as the nearest work: area maps built from historical Light Lists on which each light flashes in its listed rhythm over a basemap. They lack any reading of what the rhythms say, any comparison between neighbours, and the current list.
+
 What the site will have that none of them has: a reader can type or time any light and be told, in words and in motion, what it is saying.
 
 ## Name
