@@ -305,3 +305,6 @@ p { margin: 0 0 1em; }
 .sound-map a:hover text, .sound-map a:focus text { text-decoration: underline; }
 .sound-map figcaption { color: var(--dim); font-size: 0.88rem; margin-top: 0.6rem; max-width: 46rem; }
 @media (prefers-reduced-motion: reduce) { .sound-map .sm-blink { animation: none !important; } }
+.rule-table.al-table td:first-child { font-family: inherit; white-space: normal; width: 34%; }
+@media (max-width: 34rem) { .rule-table.stack.al-table td { width: auto; } }
+.rule-table.al-table td:nth-child(2) { white-space: nowrap; }
