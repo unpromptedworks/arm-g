@@ -308,3 +308,18 @@ p { margin: 0 0 1em; }
 .rule-table.al-table td:first-child { font-family: inherit; white-space: normal; width: 34%; }
 @media (max-width: 34rem) { .rule-table.stack.al-table td { width: auto; } }
 .rule-table.al-table td:nth-child(2) { white-space: nowrap; }
+
+/* Long strips: lost flashes and 15-second ticks (outer-banks.html) */
+.strip .strip-lost { fill: none; stroke: #5b6b80; stroke-width: 0.5; stroke-dasharray: 1 1; vector-effect: non-scaling-stroke; }
+.strip .strip-tick { fill: #34404f; }
+.ob-table td:nth-child(2) code { white-space: nowrap; }
+@media (min-width: 641px) {
+  .ob-table td:first-child { width: 26%; }
+  .ob-table td:nth-child(3) { width: 42%; min-width: 12rem; }
+  .ob-table td:nth-child(4) { width: 22%; }
+}
+@media (max-width: 640px) {
+  .ob-table td { width: auto; }
+  .ob-table td:nth-child(3) { width: 100%; }
+}
+.ob-table td:first-child { white-space: normal; overflow-wrap: anywhere; }

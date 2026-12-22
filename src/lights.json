@@ -33,7 +33,9 @@
         "url": "https://en.wikipedia.org/wiki/Cape_Hatteras_Lighthouse"
       }
     ],
-    "feet": 192
+    "feet": 192,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double"
   },
   {
     "id": "portland-head",
@@ -307,5 +309,123 @@
     "gallery": false,
     "page": "plus.html",
     "pageTitle": "the plus sign, read on three lighthouses"
+  },
+  {
+    "id": "currituck-beach",
+    "name": "Currituck Beach",
+    "place": "Corolla, North Carolina, USA",
+    "chars": [
+      "Fl W 20s 48m 18M"
+    ],
+    "note": "The northernmost of the Outer Banks lights, and the only one left as bare red brick. One white flash every 20 seconds. Lose every other flash of the Wright Brothers Monument, 23 miles south, and it says exactly this.",
+    "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 16 December 2026, entry 555",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      },
+      {
+        "title": "Currituck Beach Light",
+        "url": "https://en.wikipedia.org/wiki/Currituck_Beach_Light"
+      }
+    ],
+    "gallery": false,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double",
+    "feet": 158
+  },
+  {
+    "id": "wright-brothers-monument",
+    "name": "Wright Brothers Monument",
+    "place": "Kill Devil Hills, North Carolina, USA",
+    "chars": [
+      "Fl W 10s 46m"
+    ],
+    "note": "A private aid on a granite monument, 150 feet up, with no range listed. Its 10 seconds are half of Currituck Beach's 20: a watcher who loses every other flash reads it as Currituck.",
+    "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 16 December 2026, entry 592",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      }
+    ],
+    "gallery": false,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double",
+    "feet": 150
+  },
+  {
+    "id": "bodie-island",
+    "name": "Bodie Island",
+    "place": "Oregon Inlet, North Carolina, USA",
+    "chars": [
+      "Fl(2) W 30s 48m 18M"
+    ],
+    "note": "The only group flash on the Outer Banks: two white flashes every 30 seconds. Its period is twice Cape Lookout's and four times Hatteras's, so the count, not the clock, is what keeps it apart from them if flashes go missing. By day: horizontal black and white bands.",
+    "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 16 December 2026, entry 590",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      },
+      {
+        "title": "Bodie Island Lighthouse",
+        "url": "https://www.nps.gov/places/000/bodie-island-lighthouse.htm",
+        "by": "National Park Service, public domain"
+      }
+    ],
+    "gallery": false,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double",
+    "feet": 156
+  },
+  {
+    "id": "ocracoke",
+    "name": "Ocracoke",
+    "place": "Ocracoke, North Carolina, USA",
+    "chars": [
+      "F W 23m 15M"
+    ],
+    "note": "A fixed white light: no flash to lose, no period to time. On a coast of flashing lights, steady is a characteristic of its own, and the only one there that no missed flash can turn into another.",
+    "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 16 December 2026, entry 660",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      },
+      {
+        "title": "Ocracoke Light",
+        "url": "https://en.wikipedia.org/wiki/Ocracoke_Light"
+      }
+    ],
+    "gallery": false,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double",
+    "feet": 75
+  },
+  {
+    "id": "cape-lookout",
+    "name": "Cape Lookout",
+    "place": "Cape Lookout, North Carolina, USA",
+    "chars": [
+      "Fl W 15s 48m 14M"
+    ],
+    "note": "One white flash every 15 seconds, made since 1975 by two aerobeacons turning back to back. Cape Hatteras, 62 miles up the coast, flashes every 7.5: lose every other one of Hatteras's flashes and you are reading this light. By day: black and white diagonal checkers.",
+    "sources": [
+      {
+        "title": "Light List, Volume II, weekly edition of 16 December 2026, entry 670",
+        "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/weeklyUpdates/v2d05WeeklyChanges.pdf",
+        "by": "US Coast Guard, public domain"
+      },
+      {
+        "title": "1859 Lighthouse",
+        "url": "https://www.nps.gov/calo/learn/historyculture/1859lh.htm",
+        "by": "National Park Service, public domain"
+      }
+    ],
+    "gallery": false,
+    "page": "outer-banks.html",
+    "pageTitle": "The Outer Banks, where the clocks double",
+    "feet": 156
   }
 ]
