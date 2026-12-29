@@ -8,6 +8,8 @@
 // entries 7570 and 7610 (public domain). The list gives each bearing from
 // the boat toward the light, in degrees true; a wedge is drawn on the other
 // side of the light, at the bearing plus 180.
+import { COAST } from "./sectors-coast.js";
+
 const NS = "http://www.w3.org/2000/svg";
 const dms = (d, m, s) => d + m / 60 + s / 3600;
 const LAT0 = dms(43, 37, 23.185), LON0 = -dms(70, 12, 27.576);
@@ -36,6 +38,9 @@ const COL = { W: "#fff6dc", R: "#ff4b3e", G: "#34e39a" };
 const NAME = { W: "white", R: "red", G: "green" };
 const norm = (a) => ((a % 360) + 360) % 360;
 const inArc = (b, from, to) => (from <= to ? b >= from && b < to : b >= from || b < to);
+
+const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const onLand = (p) => COAST.reduce((n, r) => n + inRing(p, r), 0) % 2 === 1;
 
 export function bearingTo(boat, light) {
   const dx = light.pos[0] - boat[0], dy = light.pos[1] - boat[1];
@@ -90,6 +95,12 @@ function build(root) {
       el("line", { x1: cx, y1: cy, x2: cx + Math.sin(t) * 8 * S, y2: cy - Math.cos(t) * 8 * S, class: "sp-edge" }, g);
     }
   }
+  // land, from OpenStreetMap's coastline, drawn over the wedges: a sector
+  // means nothing over land
+  const land = el("g", { class: "sp-land" }, svg);
+  for (const ring of COAST) el("path", { d: "M" + ring.map((p) => px(p).map((v) => v.toFixed(1)).join(" ")).join("L") + "Z" }, land);
+  el("text", { x: px([-0.75, 0.3])[0], y: px([-0.75, 0.3])[1], "text-anchor": "middle", class: "sp-place" }, svg).textContent = "Cape Elizabeth";
+  el("text", { x: px([-0.95, 2.3])[0], y: px([-0.95, 2.3])[1], "text-anchor": "middle", class: "sp-place" }, svg).textContent = "Portland";
   // Bearing labels where they fall inside the frame.
   const lab = (L, e, r, anchor = "middle", dy = 0) => {
     const [cx, cy] = px(L.pos), t = (norm(e + 180) * Math.PI) / 180;
@@ -149,7 +160,7 @@ if (typeof document !== "undefined") {
         const b = r.brg.toFixed(1).padStart(5, "0");
         return `<p><span class="sp-chip" style="--c:${r.col ? COL[r.col] : "transparent"}"></span><b>${L.short}</b> bears ${b}° from you, ${r.dist.toFixed(2)} miles: ${r.col ? `<b>${NAME[r.col]}</b>, in the list's ${NAME[r.col]} sector ${r.sector[0].toString().padStart(3, "0")}° to ${r.sector[1].toString().padStart(3, "0")}°` : "<b>nothing</b>. It shines only from 271.3° to 279.3°, and you are outside that arc"}.</p>`;
       });
-      out.innerHTML = parts.join("");
+      out.innerHTML = (onLand(boat) ? `<p class="sp-land-note">The boat is on land here, by the plan's shoreline. The colours below are what you would see from this spot.</p>` : "") + parts.join("");
     };
     const fromEvent = (ev) => {
       const r = svg.getBoundingClientRect();
@@ -158,7 +169,7 @@ if (typeof document !== "undefined") {
       update();
     };
     let drag = false;
-    svg.addEventListener("pointerdown", (ev) => { drag = true; svg.setPointerCapture(ev.pointerId); fromEvent(ev); });
+    svg.addEventListener("pointerdown", (ev) => { ev.preventDefault(); drag = true; svg.setPointerCapture(ev.pointerId); fromEvent(ev); });
     svg.addEventListener("pointermove", (ev) => { if (drag) fromEvent(ev); });
     svg.addEventListener("pointerup", () => { drag = false; });
     svg.addEventListener("pointercancel", () => { drag = false; });
