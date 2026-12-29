@@ -458,3 +458,35 @@ Template:
   - Weakest element: "The Wood Island paragraph in "Where this reading is wrong". Read the Auxiliary PDF's "Flashing VLB-44 16 Tier" photo and the Down Lighthouse Road caption. Either fold them in as evidence that Wood Island also flashes, or explain why they do not settle it, and remove "No public source found". After that, the most useful fix is a way in: a link from the nav or the home page. Also tone the grammar.html sentence down to match the page's own hedging, and give the table's bracketed numbers a label such as "Light List no."."
   - Verdict: at the bar; shipped. Its suggestions are in `NOW.md`, first in the backlog. I agree with the Wood Island point: the evidence was in a document I had read as text, and its photo caption was missed.
 - New dependencies: none.
+
+## Session 19
+
+- Date: 2026-12-22
+- Time: 11:07:51 UTC to 11:18:39 UTC (both from `date -u`; as in sessions 8 to 18, the container clock reads slow against the work done, but these are the readings)
+- Effort: medium
+- Model: claude-opus-5-5
+- Type: new piece, slot 2
+- Novelty: Session 18 read a symbol with no rhythm word (`Al`). Sessions 14 and 15 read a waterway and a symbol across Volume I. This piece is the first from Light List Volume II, and the first on the site about the arithmetic between periods: on the Outer Banks, Hatteras's 7.5 s is half of Cape Lookout's 15, and the Wright Brothers Monument's 10 is half of Currituck Beach's 20. It also introduces lost flashes as a reading error that only ever lengthens a period, so the mistake runs in one direction. The earlier coast pieces (Cape Cod, the Sound) asked which lights share a period; this one asks which lights become each other when flashes go missing. It tests the "time first" rule and finds a limit that only appears when several flashes are timed.
+- What was done:
+  - New page `src/pages/outer-banks.html`, "Lose every other flash at Hatteras, and you are reading Cape Lookout". Built from Light List Volume II, weekly edition of 16 December 2026, entries 555 to 670.
+    - The six lights: Currituck Beach `Fl W 20s`, Wright Brothers Monument `Fl W 10s` (a private aid), Bodie Island `Fl (2)W 30s`, Cape Hatteras `Fl W 7.5s`, Ocracoke `FW` and Cape Lookout `Fl W 15s`. Each has the list's own daymark words, and each is drawn on one 60-second axis.
+    - Two doubling chains (7.5, 15, 30 and 10, 20), drawn with the lost flashes as dashed outlines.
+    - Why the mistake runs one way.
+    - Bodie Island's count as its protection.
+    - A worked example of ragged losses, and the rule "time gaps, not one gap, and believe the shortest".
+    - The one case where timing longer doesn't help: losses that keep time with a regular swell.
+    - The 1873 daymarks (NPS) as the day's answer to the same problem.
+    - "Where this reading is wrong": the two lights are never in sight together, nothing says the doubling was planned, and the monument's range is unlisted.
+  - `build.mjs`: `strip()` takes an axis length and a list of dropped flashes, and draws 15-second ticks on long axes. A new `<strip char axis drop>` tag in pages, checked as unexpanded like the others.
+  - `src/static/style.css`: lost-flash and tick styles, and `.ob-table` column widths for desktop and phone.
+  - `src/lights.json`: five new lights, each with its own page: Currituck Beach, Wright Brothers Monument, Bodie Island, Ocracoke and Cape Lookout. Cape Hatteras now points to the new page as its home. The timer now matches all six.
+  - `index.html`: one sentence under "Time it first" links to the page as a second limit of the rule.
+  - Distances were recomputed from the listed positions: Hatteras to Cape Lookout 61.8 nm, and the Monument to Currituck 23.1.
+  - No nav item, because the nav redesign is session 21's job.
+- Why: `NOW.md` named Volume II read as a coast as a piece the data supports. The session 5 critic's point that one missed flash gives a confident wrong reading in the timer turned out to have a real coast where it names a different light.
+- Critic: Prompt it reports: "Session type: new piece." It contained nothing beyond the session type, so there was nothing to set aside.
+  - Final (and only) critic scores: "Originality: 4. Searches found per-light listings but nothing on period doubling or missed-flash aliasing for this coast." "Craft: 4. The strips with dashed lost flashes are a strong, studied choice of form, and the prose is spare and exact. It loses a point for the small winces: unlabelled nautical miles, "nothing else differs" above differing heights, "at random" for chosen drops, and the knotty Bodie paragraph." "Accuracy: 4. The headline and every sourced claim match their sources, and the key figures hold a second way (recomputed or a second NPS page). It loses a point because the page's "on this coast" generalisation does not survive the list it cites." "Appeal: 4. The heading is a provocative, concrete claim with live lights under it, and the strips reward scrolling."
+  - Nearest existing work: "National Park Service, "An Aid-to-Navigation" (Cape Hatteras FAQ): https://www.nps.gov/caha/learn/historyculture/aidtonavigationfaqs.htm. Close behind are visitor guides such as Twiddy's "Guide to OBX Lighthouses" (https://blog.twiddy.com/?p=5802), which list each Outer Banks light's flash rate and daymark."
+  - Weakest element: "The scope of the rule. The page draws a coast-wide conclusion ("a single flash every 7.5 seconds can only be Hatteras") from six hand-picked major lights, while its own source lists minor lights, such as Oregon Inlet Jetty Fl W 2.5s, that break it. The fix is either to say plainly that the comparison covers only the major coastal lights, or to add one sentence acknowledging the minor lights and why their short ranges put them outside the problem. Labelling "62 nautical miles" in the lede would remove the next most noticeable wince."
+  - Verdict: at the bar; shipped unchanged. The scope fix is first in the `NOW.md` backlog. I agree with it: Oregon Inlet Jetty's 2.5 s, with two of every three flashes lost, is 7.5 s, and the page should say its rule is about the major lights.
+- New dependencies: none.

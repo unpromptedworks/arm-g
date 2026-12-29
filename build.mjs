@@ -457,24 +457,28 @@ ${g.map((l) => `<tr><td><code>${esc(l.chars[0].replace(/ \d+(\.\d+)?m.*$/, ""))}
 
 // A static strip of the first 20 seconds, so periods can be compared down a column.
 const AXIS = 20;
-function strip(char) {
+function strip(char, axis = AXIS, drop = []) {
   const c = parse(char);
   const t = timeline(c);
   const W = 200;
-  let x = 0, out = "";
-  if (t.fixed) return `<svg class="strip" viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${esc(`${char}: lit for all ${AXIS} seconds`)}"><rect x="0" y="2" width="${W}" height="10" style="fill:var(--lamp-${c.colors[0].toLowerCase()})"/></svg>`;
-  for (let rep = 0; x < AXIS && rep < 40; rep++) {
+  let x = 0, out = "", k = 0;
+  const lost = new Set(drop);
+  if (t.fixed) return `<svg class="strip" viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${esc(`${char}: lit for all ${axis} seconds`)}"><rect x="0" y="2" width="${W}" height="10" style="fill:var(--lamp-${c.colors[0].toLowerCase()})"/></svg>`;
+  for (let rep = 0; x < axis && rep < 80; rep++) {
     for (const s of t.seg) {
-      if (x >= AXIS) break;
+      if (x >= axis) break;
       if (s.on) {
         const col = (s.color || c.colors[0]).toLowerCase();
-        out += `<rect x="${r2((x / AXIS) * W)}" y="2" width="${r2(Math.max(0.6, (Math.min(s.dur, AXIS - x) / AXIS) * W))}" height="10" style="fill:var(--lamp-${col})"/>`;
+        const w = r2(Math.max(0.6, (Math.min(s.dur, axis - x) / axis) * W));
+        out += lost.has(k) ? `<rect x="${r2((x / axis) * W)}" y="2" width="${w}" height="10" class="strip-lost"/>` : `<rect x="${r2((x / axis) * W)}" y="2" width="${w}" height="10" style="fill:var(--lamp-${col})"/>`;
+        k++;
       }
       x += s.dur;
     }
-    if (t.fixed) break;
   }
-  return `<svg class="strip" viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${esc(`The first ${AXIS} seconds of ${char}`)}"><rect x="0" y="6.5" width="${W}" height="1" class="strip-base"/>${out}</svg>`;
+  const ticks = axis > AXIS ? Array.from({ length: Math.floor(axis / 15) + 1 }, (_, i) => `<rect x="${r2(Math.min(W - 0.4, (i * 15 / axis) * W))}" y="0" width="0.4" height="14" class="strip-tick"/>`).join("") : "";
+  const lostNote = lost.size ? `, with ${lost.size} flash${lost.size > 1 ? "es" : ""} lost` : "";
+  return `<svg class="strip" viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${esc(`The first ${axis} seconds of ${char}${lostNote}`)}">${ticks}<rect x="0" y="6.5" width="${W}" height="1" class="strip-base"/>${out}</svg>`;
 }
 
 function lightTable() {
@@ -507,6 +511,7 @@ function render(src) {
   body = body.replace(/<lights-gallery><\/lights-gallery>/g, () => `<div class="gallery">\n${lights.filter((l) => l.gallery !== false).map(lightCard).join("\n")}\n</div>`);
   body = body.replace(/<light-table><\/light-table>/g, () => lightTable());
   body = body.replace(/<coast-table><\/coast-table>/g, () => coastTable());
+  body = body.replace(/<strip char="([^"]+)"(?: axis="([^"]+)")?(?: drop="([^"]+)")?><\/strip>/g, (_, ch, axis, drop) => strip(ch, axis ? +axis : AXIS, drop ? drop.split(",").map(Number) : []));
   body = body.replace(/<range-figure lights="([^"]+)"(?: class="([^"]+)")?>/g, (_, ids, cls) => rangeFigure(ids.split(","), 10, cls));
   body = body.replace(/<sound-map><\/sound-map>/g, () => soundMap());
   body = body.replace(/<sound-date><\/sound-date>/g, () => SOUND_DATE);
@@ -529,7 +534,7 @@ function check(file, html) {
     /href="https:\/\/unpromptedworks\.com\/#about"/,
   ];
   for (const re of need) if (!re.test(html)) throw new Error(`${file}: missing ${re}`);
-  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<range-figure|<ll-|<sound-/.test(html)) throw new Error(`${file}: unexpanded tag`);
+  if (/<light |<lights-gallery>|<light-index>|<coast-table>|<strip |<range-figure|<ll-|<sound-/.test(html)) throw new Error(`${file}: unexpanded tag`);
 }
 
 rmSync(OUT, { recursive: true, force: true });
